@@ -129,9 +129,22 @@ function actualiser() {
 minuterie = setInterval(actualiser, 1000);
 actualiser();
 
-// Bouton pour remonter, visible après le premier écran
+// Bouton pour remonter, visible après le premier écran.
+// Sur téléphone il recouvrirait le texte : il n'apparaît que lorsqu'on remonte la page.
 const remonter = document.getElementById('remonter');
-const afficherRemonter = () =>
-  remonter.classList.toggle('visible', window.scrollY > window.innerHeight * 0.8);
+const petitEcran = window.matchMedia('(max-width: 940px)');
+let positionPrecedente = window.scrollY;
+let versLeHaut = false;
+function afficherRemonter() {
+  const position = window.scrollY;
+  if (Math.abs(position - positionPrecedente) > 6) {
+    versLeHaut = position < positionPrecedente;
+    positionPrecedente = position;
+  }
+  remonter.classList.toggle(
+    'visible',
+    position > window.innerHeight * 0.8 && (versLeHaut || !petitEcran.matches),
+  );
+}
 window.addEventListener('scroll', afficherRemonter, { passive: true });
 afficherRemonter();

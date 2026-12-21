@@ -41,7 +41,7 @@ section { scroll-margin-top: 1rem; }
 .chapo { margin-top: 1.25rem; font-size: 1.1875rem; }
 
 /* Textes justifiés, avec césure des mots longs pour limiter les grands espaces */
-main p, main dd, .venir li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; text-wrap: pretty; }
+main p, main dd, .venir li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 main h4, main .hero-date { text-align: left; }
 
 /* La page ne doit jamais défiler de côté, même avec un texte agrandi dans les réglages du téléphone */
@@ -258,7 +258,8 @@ html:not([data-acces='soiree']) .pour-soiree { display: none; }
 .questions summary::after { content: '+'; flex: none; color: var(--rouge); font: 400 1.75rem/1 var(--texte); }
 .questions details[open] summary::after { content: '–'; }
 .questions summary:hover { color: var(--rouge); }
-.questions p { padding-bottom: 1.5rem; }
+/* Sans césure : certains téléphones coupent mal les lignes dans un bloc qui se déplie */
+.questions p { padding-bottom: 1.5rem; -webkit-hyphens: manual; hyphens: manual; }
 
 /* Visiter la Lorraine */
 .lorraine-grille {
