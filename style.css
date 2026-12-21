@@ -378,7 +378,7 @@ footer :focus-visible { outline-color: var(--blanc); }
 .remonter img { width: 1.6rem; }
 
 @media (max-width: 940px) {
-  .verrouille .acces { background: url('images/hero-mobile.svg') right bottom / 100% auto no-repeat var(--or); }
+  .verrouille .acces { background: url('images/hero-mobile.svg?v=2') right bottom / 100% auto no-repeat var(--or); }
   .entete nav { gap: 0 1.5rem; }
   .entete nav a[href="#rsvp"] { display: none; } /* le bouton est juste dessous */
   .hero { display: flex; flex-direction: column-reverse; align-items: stretch; min-height: 0; }
