@@ -10,18 +10,6 @@ if (REGLAGES.imageMonogramme) {
   });
 }
 
-// Bouton Google Form
-if (REGLAGES.lienGoogleForm) {
-  const bouton = document.createElement('a');
-  bouton.className = 'bouton bouton-nuit';
-  bouton.href = REGLAGES.lienGoogleForm;
-  bouton.target = '_blank';
-  bouton.rel = 'noopener';
-  bouton.textContent = 'Répondre au formulaire';
-  document.getElementById('rsvp-action').replaceChildren(bouton);
-}
-
-// Déroulé
 const creer = (balise, texte, classe) => {
   const element = document.createElement(balise);
   if (texte) element.textContent = texte;
@@ -29,23 +17,87 @@ const creer = (balise, texte, classe) => {
   return element;
 };
 
-document.getElementById('programme').replaceChildren(
-  ...REGLAGES.deroule.map(({ ville, etapes }) => {
-    const bloc = creer('div', '', 'etape-ville');
-    const liste = creer('ol');
-    etapes.forEach(({ heure, titre, detail }) => {
-      const ligne = creer('li');
-      const texte = creer('div');
-      texte.append(creer('h4', titre));
-      if (detail) texte.append(creer('p', detail));
-      ligne.append(creer('span', heure, 'heure'), texte);
-      liste.append(ligne);
-    });
-    bloc.append(creer('h3', ville), liste);
-    return bloc;
-  }),
-);
-document.getElementById('provisoire').hidden = !REGLAGES.horairesProvisoires;
+const creerLien = (texte, adresse, classe) => {
+  const lien = creer('a', texte, classe);
+  lien.href = adresse;
+  lien.target = '_blank';
+  lien.rel = 'noopener';
+  return lien;
+};
+
+// Espace insécable avant la ponctuation double, pour ne pas l'isoler en début de ligne
+const insecable = (texte) => texte.replace(/ ([?!:;])/g, '\u00a0$1');
+
+// Contenus qui dépendent du mot de passe saisi (« complet » ou « soiree »)
+function afficherContenus() {
+  const version = document.documentElement.dataset.acces || 'complet';
+  const visible = ({ pour }) => !pour || pour === version;
+
+  // Formulaire de réponse
+  const formulaire =
+    version === 'soiree' ? REGLAGES.lienGoogleFormSoiree : REGLAGES.lienGoogleForm;
+  if (formulaire) {
+    document
+      .getElementById('rsvp-action')
+      .replaceChildren(creerLien('Répondre au formulaire', formulaire, 'bouton bouton-nuit'));
+  }
+
+  // Déroulé
+  document.getElementById('programme').replaceChildren(
+    ...REGLAGES.deroule.map(({ ville, etapes }) => {
+      const bloc = creer('div', '', 'etape-ville');
+      const liste = creer('ol');
+      etapes.filter(visible).forEach(({ heure, titre, detail }) => {
+        const ligne = creer('li');
+        const texte = creer('div');
+        texte.append(creer('h4', titre));
+        if (detail) texte.append(creer('p', detail));
+        ligne.append(creer('span', heure, 'heure'), texte);
+        liste.append(ligne);
+      });
+      bloc.append(creer('h3', ville), liste);
+      return bloc;
+    }),
+  );
+  document.getElementById('provisoire').hidden = !REGLAGES.horairesProvisoires;
+
+  // Restaurants conseillés
+  document.getElementById('restaurants').replaceChildren(
+    ...REGLAGES.restaurants.map(({ nom, cuisine, service, adresse, telephone }) => {
+      const bloc = creer('li');
+      const appel = creer('a', telephone, 'lien');
+      appel.href = `tel:${telephone.replace(/\s/g, '')}`;
+      const plan = creerLien(
+        'Voir sur la carte',
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${nom}, ${adresse}, 55100 Verdun`)}`,
+        'lien',
+      );
+      const liens = creer('div', '', 'liens');
+      liens.append(appel, plan);
+      bloc.append(
+        creer('h3', nom),
+        creer('p', insecable(cuisine)),
+        creer('p', insecable(`Samedi soir : ${service}`), 'service'),
+        creer('p', adresse),
+        liens,
+      );
+      return bloc;
+    }),
+  );
+
+  // Foire aux questions : seules les questions qui ont une réponse s'affichent
+  document.getElementById('questions').replaceChildren(
+    ...REGLAGES.questions
+      .filter((element) => visible(element) && element.reponse.trim())
+      .map(({ question, reponse }) => {
+        const bloc = creer('details');
+        bloc.append(creer('summary', insecable(question)), creer('p', insecable(reponse)));
+        return bloc;
+      }),
+  );
+}
+afficherContenus();
+document.addEventListener('acces-ouvert', afficherContenus);
 
 // Compte à rebours
 const cible = new Date(REGLAGES.dateMariage).getTime();
