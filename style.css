@@ -290,7 +290,6 @@ a.ville:hover text { text-decoration: underline; }
 .visites > li {
   display: grid;
   grid-template-columns: 11rem 1fr;
-  grid-template-rows: auto auto 1fr;
   gap: .25rem 1.5rem;
   align-items: baseline;
   padding: 1.35rem 1rem;
@@ -299,8 +298,21 @@ a.ville:hover text { text-decoration: underline; }
 }
 .visites > li + li { border-top: 1px solid #e3e0d6; }
 .visites > li:target { background: var(--or-pale); }
-.visites img { display: block; align-self: start; grid-column: 1; grid-row: 1 / 4; width: 100%; height: auto; }
+/* L'image suit la hauteur du texte : du haut du titre au pied de la dernière ligne */
+.visites img {
+  display: block;
+  align-self: stretch;
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 100%;
+  height: auto;
+  margin-block: .4rem .5rem;
+  object-fit: cover;
+}
 .visites h3, .visites .temps, .visites p { grid-column: 2; }
+.visites h3 { align-self: start; }
+.visites .temps { align-self: center; }
+.visites p { align-self: end; }
 .visites ul {
   grid-column: 1 / -1;
   display: grid;
