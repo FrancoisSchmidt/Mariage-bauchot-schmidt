@@ -216,7 +216,8 @@ a.ville:hover text { text-decoration: underline; }
 }
 .visites > li + li { border-top: 1px solid #e3e0d6; }
 .visites > li:target { background: var(--or-pale); }
-.visites img { display: block; align-self: start; grid-row: 1 / 4; width: 100%; height: auto; }
+.visites img { display: block; align-self: start; grid-column: 1; grid-row: 1 / 4; width: 100%; height: auto; }
+.visites h3, .visites .temps, .visites p { grid-column: 2; }
 .visites ul {
   grid-column: 1 / -1;
   display: grid;
@@ -285,10 +286,13 @@ footer p { margin-top: .5rem; }
   .visites > li { padding-inline: 0; }
   .gouter-grille img { max-width: 20rem; }
 }
+/* Téléphone : nom, durée, image, puis texte et liste, les uns sous les autres */
+@media (max-width: 640px) {
+  .visites > li { display: block; padding-block: 1.75rem; }
+  .visites .temps { display: block; margin-top: .25rem; }
+  .visites img { margin: .9rem 0 .75rem; }
+}
 @media (max-width: 520px) {
-  .visites > li { grid-template-columns: 1fr auto; grid-template-rows: none; }
-  .visites img { grid-row: auto; grid-column: 1 / -1; margin-bottom: .75rem; }
-  .visites p { grid-column: 1 / -1; }
   .etape-ville li { grid-template-columns: 5.25rem 1fr; }
   .heure { font-size: 1.625rem; }
   dl { grid-template-columns: 1fr; }
