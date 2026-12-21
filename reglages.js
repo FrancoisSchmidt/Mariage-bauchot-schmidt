@@ -19,6 +19,7 @@ const REGLAGES = {
   // Lien du Google Form des invités de la soirée (différent du premier).
   lienGoogleFormSoiree: "",
 
+
   // Image du monogramme : déposez-la dans le dossier "images",
   // puis indiquez son nom. Exemple : "images/monogramme.png"
   // Tant que c'est vide, le site affiche « F & P ».
