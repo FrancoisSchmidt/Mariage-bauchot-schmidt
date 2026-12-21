@@ -76,3 +76,10 @@ function actualiser() {
 }
 minuterie = setInterval(actualiser, 1000);
 actualiser();
+
+// Bouton pour remonter, visible après le premier écran
+const remonter = document.getElementById('remonter');
+const afficherRemonter = () =>
+  remonter.classList.toggle('visible', window.scrollY > window.innerHeight * 0.8);
+window.addEventListener('scroll', afficherRemonter, { passive: true });
+afficherRemonter();

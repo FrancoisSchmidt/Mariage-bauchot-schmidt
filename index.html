@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>François & Perrine, 21 août 2027</title>
+  <title>Mariage François & Perrine, 21 août 2027</title>
   <meta name="description" content="Le mariage de François et Perrine, samedi 21 août 2027 à Étain et Verdun.">
   <!-- Demande aux moteurs de recherche de ne pas afficher le site -->
   <meta name="robots" content="noindex">
@@ -67,11 +67,17 @@
     <div class="lieux-grille">
       <article>
         <h3>Étain</h3>
-        <p class="role">La cérémonie</p>
-        <p>Nous nous marions à Étain, petite ville de la plaine de la Woëvre, dans la Meuse.</p>
-        <a class="lien" href="https://www.google.com/maps/search/?api=1&query=%C3%89tain%2055400" target="_blank" rel="noopener">Voir Étain sur la carte</a>
+        <p class="role">Les cérémonies</p>
+        <p>Nous nous marions à Étain, petite ville de la Meuse où a grandi Perrine.</p>
+        <a class="lien" href="https://maps.app.goo.gl/YNsApYadW9mmJirx7" target="_blank" rel="noopener">Voir Étain sur la carte</a>
       </article>
-      <p class="trajet"><span>20 km, environ 25 min en voiture</span></p>
+      <div class="trajet">
+        <svg viewBox="0 0 240 90" aria-hidden="true">
+          <path d="M12 62C50 8 88 8 120 45S190 82 228 28"/>
+          <circle cx="12" cy="62" r="7"/><circle cx="228" cy="28" r="7"/>
+        </svg>
+        <p>20 km, environ 25 min en voiture</p>
+      </div>
       <article>
         <h3>Centre mondial de la Paix</h3>
         <p class="role">La réception</p>
@@ -112,53 +118,61 @@
           <path class="route" d="M113 173L167 156"/>
           <a href="#v-bataille" class="ville"><circle cx="121" cy="140" r="7"/><text x="112" y="126" text-anchor="middle">Douaumont</text></a>
           <a href="#v-verdun" class="ville fete"><circle cx="113" cy="173" r="10"/><text x="98" y="181" text-anchor="end">Verdun</text></a>
-          <a href="#v-etain" class="ville fete"><circle cx="167" cy="156" r="10"/><text x="183" y="163">Étain</text></a>
+          <g class="ville fete"><circle cx="167" cy="156" r="10"/><text x="183" y="163">Étain</text></g>
           <a href="#v-madine" class="ville"><circle cx="190" cy="248" r="7"/><text x="190" y="233" text-anchor="middle">Madine</text></a>
-          <a href="#v-mihiel" class="ville"><circle cx="146" cy="260" r="7"/><text x="134" y="256" text-anchor="end">St-Mihiel</text></a>
-          <a href="#v-mihiel" class="ville"><circle cx="156" cy="300" r="7"/><text x="168" y="299">Commercy</text></a>
-          <a href="#v-bar" class="ville"><circle cx="65" cy="297" r="7"/><text x="65" y="326" text-anchor="middle">Bar-le-Duc</text></a>
+          <g class="ville"><circle cx="146" cy="260" r="7"/><text x="134" y="256" text-anchor="end">St-Mihiel</text></g>
+          <g class="ville"><circle cx="156" cy="300" r="7"/><text x="168" y="299">Commercy</text></g>
+          <g class="ville"><circle cx="65" cy="297" r="7"/><text x="65" y="326" text-anchor="middle">Bar-le-Duc</text></g>
           <a href="#v-metz" class="ville"><circle cx="280" cy="186" r="7"/><text x="294" y="193">Metz</text></a>
-          <a href="#v-nancy" class="ville"><circle cx="281" cy="322" r="7"/><text x="298" y="319">Nancy</text></a>
-          <a href="#v-vosges" class="ville"><circle cx="428" cy="521" r="7"/><text x="428" y="502" text-anchor="middle">Gérardmer</text></a>
+          <g class="ville"><circle cx="281" cy="322" r="7"/><text x="298" y="319">Nancy</text></g>
+          <g class="ville"><circle cx="428" cy="521" r="7"/><text x="428" y="502" text-anchor="middle">Gérardmer</text></g>
         </svg>
       </div>
 
       <ol class="visites">
         <li id="v-verdun">
           <h3>Verdun</h3><span class="temps">sur place</span>
-          <p>La citadelle souterraine, la cathédrale et une balade au bord de la Meuse, quai de Londres.</p>
+          <p>Une ville à taille humaine, posée sur la Meuse.</p>
+          <ul>
+            <li>La citadelle souterraine</li>
+            <li>La cathédrale Notre-Dame et son cloître</li>
+            <li>La tour Chaussée et le quai de Londres</li>
+            <li>Le monument à la Victoire</li>
+            <li>Les dragées Braquier</li>
+          </ul>
         </li>
         <li id="v-bataille">
           <h3>Le champ de bataille</h3><span class="temps">15 min</span>
-          <p>L'ossuaire et le fort de Douaumont, le Mémorial de Verdun. Une visite forte, à faire au calme.</p>
-        </li>
-        <li id="v-etain">
-          <h3>Étain</h3><span class="temps">25 min</span>
-          <p>L'église Saint-Martin et sa Pietà, attribuée au sculpteur lorrain Ligier Richier.</p>
-        </li>
-        <li id="v-mihiel">
-          <h3>Saint-Mihiel et Commercy</h3><span class="temps">40 à 55 min</span>
-          <p>Le Sépulcre de Ligier Richier pour la première, les madeleines pour la seconde.</p>
-        </li>
-        <li id="v-madine">
-          <h3>Le lac de Madine</h3><span class="temps">45 min</span>
-          <p>Baignade, vélo et voile, avec la butte de Montsec juste à côté pour la vue.</p>
-        </li>
-        <li id="v-bar">
-          <h3>Bar-le-Duc</h3><span class="temps">50 min</span>
-          <p>La ville haute et ses façades Renaissance, sur les traces des ducs de Bar.</p>
+          <p>Une visite forte, à faire au calme.</p>
+          <ul>
+            <li>L'ossuaire de Douaumont</li>
+            <li>Le fort de Douaumont</li>
+            <li>Le fort de Vaux</li>
+            <li>Le Mémorial de Verdun</li>
+            <li>Le village détruit de Fleury</li>
+          </ul>
         </li>
         <li id="v-metz">
           <h3>Metz</h3><span class="temps">1 h</span>
-          <p>La cathédrale Saint-Étienne et ses immenses vitraux, dont ceux de Chagall, puis le Centre Pompidou-Metz.</p>
+          <p>Une ville de pierre jaune, au bord de la Moselle.</p>
+          <ul>
+            <li>La cathédrale et ses vitraux de Chagall</li>
+            <li>Le Centre Pompidou-Metz</li>
+            <li>Le Temple Neuf et les quais</li>
+            <li>La place Saint-Louis</li>
+            <li>Le quartier impérial et la gare</li>
+          </ul>
         </li>
-        <li id="v-nancy">
-          <h3>Nancy</h3><span class="temps">1 h 30</span>
-          <p>La place Stanislas, inscrite au patrimoine mondial de l'Unesco, et l'Art nouveau de la villa Majorelle.</p>
-        </li>
-        <li id="v-vosges">
-          <h3>Gérardmer et les Vosges</h3><span class="temps">2 h 45</span>
-          <p>Un lac de montagne, la route des Crêtes et le Hohneck. Parfait pour deux ou trois jours de plus.</p>
+        <li id="v-madine">
+          <h3>Le lac de Madine</h3><span class="temps">45 min</span>
+          <p>Le grand bol d'air, au pied des côtes de Meuse.</p>
+          <ul>
+            <li>Les plages et la baignade</li>
+            <li>Le tour du lac à vélo</li>
+            <li>La voile et le pédalo</li>
+            <li>La butte de Montsec et sa vue</li>
+            <li>Le village perché d'Hattonchâtel</li>
+          </ul>
         </li>
       </ol>
     </div>
@@ -171,12 +185,11 @@
         <h2>À goûter absolument</h2>
         <p class="chapo">Vous tombez bien : fin août, c'est la pleine saison de la mirabelle.</p>
         <dl>
-          <div><dt>Mirabelle de Lorraine</dt><dd>fraîche, en tarte ou en eau-de-vie</dd></div>
-          <div><dt>Dragées de Verdun</dt><dd>une spécialité de la ville depuis le Moyen Âge</dd></div>
-          <div><dt>Madeleine de Commercy</dt><dd>encore tiède, si possible</dd></div>
-          <div><dt>Bergamote de Nancy</dt><dd>le petit bonbon carré et doré</dd></div>
-          <div><dt>Confiture de Bar-le-Duc</dt><dd>des groseilles épépinées à la plume d'oie</dd></div>
-          <div><dt>Quiche et pâté lorrains</dt><dd>et pas de fromage dans la quiche</dd></div>
+          <div><dt>Mirabelle de Lorraine</dt><dd>Fraîche, en tarte ou en eau-de-vie</dd></div>
+          <div><dt>Dragées de Verdun</dt><dd>Une spécialité de la ville depuis le Moyen Âge</dd></div>
+          <div><dt>Madeleine de Commercy</dt><dd>Encore tiède, si possible</dd></div>
+          <div><dt>Quiche et pâté lorrains</dt><dd>Et pas de fromage dans la quiche</dd></div>
+          <div><dt>Bergamote de Nancy</dt><dd>Le petit bonbon carré et doré</dd></div>
         </dl>
       </div>
     </div>
@@ -197,6 +210,8 @@
   <div class="monogramme" data-monogramme><span>F</span><i>&amp;</i><span>P</span></div>
   <p>21 août 2027, Étain et Verdun</p>
 </footer>
+
+<a class="remonter" id="remonter" href="#haut" aria-label="Remonter en haut de la page" title="Remonter"><img src="images/alerion.svg" alt=""></a>
 
 <script src="reglages.js"></script>
 <script src="script.js"></script>

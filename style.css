@@ -154,17 +154,10 @@ h1 span { display: block; white-space: nowrap; }
   text-underline-offset: .3em;
 }
 .lien:hover { text-decoration-color: var(--rouge); }
-.trajet { padding-top: 1.35rem; text-align: center; line-height: 1.3; }
-.trajet::before {
-  content: '';
-  display: block;
-  height: 12px;
-  margin-bottom: .9rem;
-  background:
-    radial-gradient(circle at 6px 6px, var(--rouge) 6px, transparent 6.5px),
-    radial-gradient(circle at calc(100% - 6px) 6px, var(--rouge) 6px, transparent 6.5px),
-    linear-gradient(var(--or), var(--or)) center / 100% 3px no-repeat;
-}
+.trajet { text-align: center; line-height: 1.3; }
+.trajet svg { display: block; width: 100%; max-width: 17rem; margin: 0 auto .5rem; overflow: visible; }
+.trajet path { fill: none; stroke: var(--or); stroke-width: 5; stroke-linecap: round; stroke-dasharray: .1 12; }
+.trajet circle { fill: var(--rouge); }
 
 /* Déroulé */
 .deroule { background: var(--rouge); color: var(--blanc); }
@@ -181,6 +174,8 @@ h1 span { display: block; white-space: nowrap; }
 .etape-ville li + li { border-top: 1px solid rgb(255 255 255 / .28); }
 .heure { font: 400 2rem/1 var(--titre); font-variant-numeric: lining-nums; color: #ffdf9f; }
 h4 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
+
+#provisoire { max-width: none; }
 
 /* Visiter la Lorraine */
 .lorraine-grille {
@@ -207,8 +202,8 @@ h4 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
 }
 .ville.fete circle { fill: var(--rouge); }
 .ville.fete text { fill: var(--rouge); font-weight: 700; font-size: 20px; }
-.ville:hover text { text-decoration: underline; }
-.visites li {
+a.ville:hover text { text-decoration: underline; }
+.visites > li {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: .35rem 1.5rem;
@@ -217,9 +212,20 @@ h4 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
   scroll-margin-block: 30vh;
   transition: background-color .4s;
 }
-.visites li + li { border-top: 1px solid #e3e0d6; }
-.visites li:target { background: var(--or-pale); }
+.visites > li + li { border-top: 1px solid #e3e0d6; }
+.visites > li:target { background: var(--or-pale); }
 .visites p { grid-column: 1 / -1; }
+.visites ul {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: .3rem 1.5rem;
+  margin: .4rem 0 0;
+  padding: 0 0 0 1.1rem;
+  line-height: 1.4;
+}
+.visites ul li { list-style: disc; }
+.visites ul li::marker { color: var(--or); }
 .temps { color: var(--olive-fonce); font-weight: 700; white-space: nowrap; }
 
 /* À goûter */
@@ -239,6 +245,26 @@ footer .monogramme { font-size: 3.5rem; }
 footer .monogramme i { color: var(--or); }
 footer p { margin-top: .5rem; }
 
+/* Bouton pour remonter : un alérion, affiché par script.js après le premier écran */
+.remonter {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--or);
+  border-radius: 50%;
+  background: var(--blanc);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s, visibility .25s, transform .25s;
+}
+.remonter.visible { opacity: .9; visibility: visible; }
+.remonter:hover, .remonter:focus-visible { opacity: 1; transform: translateY(-3px); }
+.remonter img { width: 1.6rem; }
+
 @media (max-width: 940px) {
   .verrouille .acces { background: url('images/hero-mobile.svg') right bottom / 100% auto no-repeat var(--or); }
   .entete nav { gap: 0 1.5rem; }
@@ -249,7 +275,7 @@ footer p { margin-top: .5rem; }
   h1 { font-size: clamp(3.25rem, 17vw, 6rem); }
   .compteur { justify-content: space-between; max-width: 26rem; }
   .lieux-grille, .programme, .lorraine-grille, .gouter-grille { grid-template-columns: 1fr; }
-  .trajet { padding-top: 0; }
+  .trajet svg { max-width: 13rem; }
   .carte { position: static; }
   .ville text { font-size: 20px; }
   .gouter-grille img { max-width: 20rem; }
