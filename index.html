@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="verrouille">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,10 +11,25 @@
   <link rel="icon" href="images/alerion.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Federo&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Playfair:ital,opsz,wght@0,5..1200,400;1,5..1200,400&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="acces.js"></script>
 </head>
 <body>
+
+<!-- Page de mot de passe, gérée par acces.js -->
+<div class="acces">
+  <form id="acces">
+    <p class="monogramme" aria-label="François et Perrine"><span>F</span><i>&amp;</i><span>P</span></p>
+    <h2>Bienvenue</h2>
+    <p>Ce site est réservé à nos invités. Saisissez le mot de passe que nous vous avons donné.</p>
+    <label for="mot-de-passe">Mot de passe</label>
+    <input id="mot-de-passe" type="password" autocomplete="current-password" required aria-describedby="acces-message">
+    <p id="acces-message" class="acces-message" role="alert"></p>
+    <button class="bouton bouton-nuit" type="submit">Entrer</button>
+    <noscript><p>Activez JavaScript dans votre navigateur pour accéder au site.</p></noscript>
+  </form>
+</div>
 
 <header class="entete" id="haut">
   <a class="monogramme" href="#haut" aria-label="François et Perrine, haut de page" data-monogramme>
@@ -35,7 +50,7 @@
       <img class="hero-dessin" src="images/hero.svg" alt="">
     </picture>
     <div class="hero-texte">
-      <h1>François <span>& Perrine</span></h1>
+      <h1>François <span><i>&amp;</i> Perrine</span></h1>
       <p class="hero-date">Samedi 21 août 2027, à Étain</p>
       <div class="compteur" id="compteur" role="timer" aria-label="Temps restant avant le mariage">
         <div><b data-jours>–</b>jours</div>
