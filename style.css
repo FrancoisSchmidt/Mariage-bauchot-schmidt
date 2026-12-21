@@ -1,0 +1,235 @@
+/* Couleurs : l'or, le rouge et le blanc du drapeau lorrain dominent.
+   Le bleu nuit sert au texte, l'olive et le gris-bleu aux détails. */
+:root {
+  --nuit: #1a2930;
+  --rouge: #a54217;
+  --or: #e09b35;
+  --or-pale: #fdf0d5;
+  --olive: #868344;
+  --olive-fonce: #565a26;
+  --brume: #97a4ad;
+  --blanc: #fff;
+  --titre: 'Federo', 'Trebuchet MS', sans-serif;
+  --texte: 'Alegreya Sans', 'Segoe UI', sans-serif;
+  --marge: clamp(1.25rem, 5vw, 5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--blanc);
+  color: var(--nuit);
+  font: 400 1.1875rem/1.55 var(--texte);
+}
+h1, h2, h3, h4, p, ol, dl, dd { margin: 0; padding: 0; }
+ol { list-style: none; }
+img { max-width: 100%; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 400; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.08; }
+h3 { font-size: 1.75rem; line-height: 1.15; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--nuit); outline-offset: 3px; }
+section { scroll-margin-top: 1rem; }
+
+.cadre {
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: clamp(4rem, 9vw, 7.5rem) var(--marge);
+}
+.chapo { max-width: 38rem; margin-top: 1.25rem; font-size: 1.3125rem; }
+
+.bouton {
+  display: inline-block;
+  padding: .85rem 1.75rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  font: 700 1.1875rem/1.2 var(--texte);
+  text-decoration: none;
+  transition: background-color .2s;
+}
+.bouton-nuit { background: var(--nuit); color: var(--blanc); }
+a.bouton-nuit:hover { background: #2f4550; }
+.bouton:disabled { background: none; box-shadow: inset 0 0 0 2px var(--nuit); color: var(--nuit); }
+
+/* En-tête */
+.entete { padding: 1.5rem var(--marge) 1.1rem; text-align: center; }
+.monogramme {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .06em;
+  font: 400 clamp(4rem, 8vw, 5.75rem)/1 var(--titre);
+  text-decoration: none;
+}
+.monogramme i { color: var(--rouge); font-size: .6em; font-style: normal; }
+.monogramme img { display: block; height: clamp(6rem, 12vw, 9rem); width: auto; }
+.entete nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 2rem; margin-top: .75rem; }
+.entete nav a {
+  padding: .4rem 0;
+  font-weight: 500;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: .35em;
+  transition: text-decoration-color .2s;
+}
+.entete nav a:hover { text-decoration-color: var(--rouge); }
+
+/* Accueil */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(46rem, calc(100svh - 11rem));
+  overflow: hidden;
+  background: var(--or);
+}
+.hero-dessin {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  min-width: 58%;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: 9 / 8;
+  object-fit: cover;
+  object-position: right bottom;
+}
+.hero-texte { position: relative; width: 100%; max-width: 82rem; margin-inline: auto; padding: 6rem var(--marge) clamp(2.5rem, 5vw, 4.5rem); }
+h1 { font-size: clamp(3.5rem, 8.2vw, 7.75rem); line-height: .98; }
+h1 span { display: block; white-space: nowrap; }
+.hero-date { margin-top: 1.25rem; font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 500; }
+.compteur { display: flex; gap: clamp(1.1rem, 2.4vw, 2.25rem); margin: 2rem 0 2.25rem; font-weight: 500; }
+.compteur b {
+  display: block;
+  min-width: 2ch;
+  font: 400 clamp(2.25rem, 4vw, 3.5rem)/1 var(--titre);
+  font-variant-numeric: tabular-nums;
+}
+.jour-j { font: 400 3rem/1.1 var(--titre); }
+
+/* Lieux */
+.lieux-grille {
+  display: grid;
+  grid-template-columns: 1fr minmax(11rem, 17rem) 1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: 3.5rem;
+}
+.lieux h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.role { margin: .35rem 0 1rem; color: var(--rouge); font-weight: 700; }
+.lien {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 700;
+  text-decoration-color: var(--or);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+}
+.lien:hover { text-decoration-color: var(--rouge); }
+.trajet { padding-top: 1.35rem; text-align: center; line-height: 1.3; }
+.trajet::before {
+  content: '';
+  display: block;
+  height: 12px;
+  margin-bottom: .9rem;
+  background:
+    radial-gradient(circle at 6px 6px, var(--rouge) 6px, transparent 6.5px),
+    radial-gradient(circle at calc(100% - 6px) 6px, var(--rouge) 6px, transparent 6.5px),
+    linear-gradient(var(--or), var(--or)) center / 100% 3px no-repeat;
+}
+
+/* Déroulé */
+.deroule { background: var(--rouge); color: var(--blanc); }
+.deroule :focus-visible { outline-color: var(--blanc); }
+.programme { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem clamp(2.5rem, 7vw, 7rem); margin-top: 3.5rem; }
+.etape-ville h3 { padding-bottom: 1rem; border-bottom: 3px solid var(--or); font-size: 2.25rem; }
+.etape-ville li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.25rem 0;
+}
+.etape-ville li + li { border-top: 1px solid rgb(255 255 255 / .28); }
+.heure { font: 400 2rem/1 var(--titre); color: #ffdf9f; }
+h4 { font-size: 1.375rem; font-weight: 700; line-height: 1.25; }
+
+/* Visiter la Lorraine */
+.lorraine-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: 3.5rem;
+}
+.carte { position: sticky; top: 1.5rem; background: var(--or-pale); }
+.carte svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 3rem); }
+.rivieres { fill: none; stroke: var(--brume); stroke-width: 5; stroke-linecap: round; }
+.riviere-noms { fill: #56656f; font: 400 17px var(--texte); }
+.relief { fill: none; stroke: var(--olive); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.route { stroke: var(--rouge); stroke-width: 4; stroke-dasharray: 1 8; stroke-linecap: round; }
+.ville circle { fill: var(--nuit); stroke: var(--or-pale); stroke-width: 2; }
+.ville text {
+  fill: var(--nuit);
+  font: 500 21px var(--texte);
+  paint-order: stroke;
+  stroke: var(--or-pale);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.ville.fete circle { fill: var(--rouge); }
+.ville.fete text { fill: var(--rouge); font-weight: 700; font-size: 24px; }
+.ville:hover text { text-decoration: underline; }
+.visites li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .35rem 1.5rem;
+  align-items: baseline;
+  padding: 1.35rem 1rem;
+  scroll-margin-block: 30vh;
+  transition: background-color .4s;
+}
+.visites li + li { border-top: 1px solid #e3e0d6; }
+.visites li:target { background: var(--or-pale); }
+.visites p { grid-column: 1 / -1; }
+.temps { color: var(--olive-fonce); font-weight: 700; white-space: nowrap; }
+
+/* À goûter */
+.gouter { background: var(--or-pale); }
+.gouter-grille { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.gouter-grille img { width: 100%; height: auto; }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; margin-top: 2.25rem; }
+dt { font-family: var(--titre); font-size: 1.4375rem; color: var(--rouge); line-height: 1.2; }
+
+/* Réponse */
+.rsvp { background: var(--or); text-align: center; }
+.rsvp .chapo { margin-inline: auto; }
+#rsvp-action { margin-top: 2.25rem; }
+
+footer { padding: 3.5rem var(--marge); background: var(--nuit); color: var(--blanc); text-align: center; }
+footer .monogramme { font-size: 3.5rem; }
+footer .monogramme i { color: var(--or); }
+footer p { margin-top: .5rem; }
+
+@media (max-width: 940px) {
+  .entete nav { gap: 0 1.5rem; }
+  .entete nav a[href="#rsvp"] { display: none; } /* le bouton est juste dessous */
+  .hero { display: flex; flex-direction: column-reverse; align-items: stretch; min-height: 0; }
+  .hero-dessin { position: static; display: block; width: 100%; min-width: 0; aspect-ratio: auto; height: auto; margin-top: -1.5rem; }
+  .hero-texte { padding: 2.5rem var(--marge) 0; }
+  h1 { font-size: clamp(3.25rem, 17vw, 6rem); }
+  .compteur { justify-content: space-between; max-width: 26rem; }
+  .lieux-grille, .programme, .lorraine-grille, .gouter-grille { grid-template-columns: 1fr; }
+  .trajet { padding-top: 0; }
+  .carte { position: static; }
+  .ville text { font-size: 23px; }
+  .gouter-grille img { max-width: 20rem; }
+}
+@media (max-width: 520px) {
+  .etape-ville li { grid-template-columns: 5.25rem 1fr; }
+  .heure { font-size: 1.625rem; }
+  dl { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

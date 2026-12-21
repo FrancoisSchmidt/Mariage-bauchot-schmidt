@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>François & Perrine, 21 août 2027</title>
+  <meta name="description" content="Le mariage de François et Perrine, samedi 21 août 2027 à Étain et Verdun.">
+  <!-- Demande aux moteurs de recherche de ne pas afficher le site -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#E09B35">
+  <link rel="icon" href="images/alerion.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Federo&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="entete" id="haut">
+  <a class="monogramme" href="#haut" aria-label="François et Perrine, haut de page" data-monogramme>
+    <span>F</span><i>&amp;</i><span>P</span>
+  </a>
+  <nav aria-label="Menu">
+    <a href="#lieux">Les lieux</a>
+    <a href="#deroule">Le déroulé</a>
+    <a href="#lorraine">Visiter la Lorraine</a>
+    <a href="#rsvp">Répondre</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <picture>
+      <source media="(max-width: 940px)" srcset="images/hero-mobile.svg">
+      <img class="hero-dessin" src="images/hero.svg" alt="">
+    </picture>
+    <div class="hero-texte">
+      <h1>François <span>& Perrine</span></h1>
+      <p class="hero-date">Samedi 21 août 2027, à Étain</p>
+      <div class="compteur" id="compteur" role="timer" aria-label="Temps restant avant le mariage">
+        <div><b data-jours>–</b>jours</div>
+        <div><b data-heures>–</b>heures</div>
+        <div><b data-minutes>–</b>minutes</div>
+        <div><b data-secondes>–</b>secondes</div>
+      </div>
+      <a class="bouton bouton-nuit" href="#rsvp">Confirmer ma présence</a>
+    </div>
+  </section>
+
+  <section class="lieux cadre" id="lieux">
+    <h2>D'Étain à Verdun</h2>
+    <div class="lieux-grille">
+      <article>
+        <h3>Étain</h3>
+        <p class="role">La cérémonie</p>
+        <p>Nous nous marions à Étain, petite ville de la plaine de la Woëvre, dans la Meuse.</p>
+        <a class="lien" href="https://www.google.com/maps/search/?api=1&query=%C3%89tain%2055400" target="_blank" rel="noopener">Voir Étain sur la carte</a>
+      </article>
+      <p class="trajet"><span>20 km, environ 25 min en voiture</span></p>
+      <article>
+        <h3>Centre mondial de la Paix</h3>
+        <p class="role">La réception</p>
+        <p>La fête se poursuit à Verdun, dans l'ancien palais épiscopal, juste à côté de la cathédrale.</p>
+        <a class="lien" href="https://www.google.com/maps/search/?api=1&query=Centre%20mondial%20de%20la%20Paix%20Verdun" target="_blank" rel="noopener">Voir le Centre mondial de la Paix sur la carte</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="deroule" id="deroule">
+    <div class="cadre">
+      <h2>Le déroulé</h2>
+      <p class="chapo" id="provisoire">Ces horaires sont provisoires. Nous les confirmerons à l'approche du jour J.</p>
+      <!-- Rempli à partir de reglages.js -->
+      <div class="programme" id="programme"></div>
+    </div>
+  </section>
+
+  <section class="lorraine cadre" id="lorraine">
+    <h2>Visiter la Lorraine</h2>
+    <p class="chapo">Nous sommes très attachés à notre région. Si vous pouvez rester quelques jours de plus, voici par où commencer. Les temps de route sont donnés au départ de Verdun, à titre indicatif.</p>
+
+    <div class="lorraine-grille">
+      <div class="carte">
+        <svg viewBox="0 0 600 600" role="group" aria-label="Carte schématique de la Lorraine">
+          <g class="rivieres">
+            <path d="M178 430C185 385 170 372 172 351C172 325 160 318 156 300C152 285 150 275 146 260C135 225 118 205 113 173C108 135 82 105 71 67C62 40 40 20 19 0"/>
+            <path d="M422 581C400 560 385 548 367 539C345 520 345 505 338 488C325 440 290 415 262 385C240 355 215 345 220 328C240 320 262 312 270 301C262 280 252 268 254 254C265 230 275 210 280 186C284 155 278 130 278 109C290 95 305 90 319 83"/>
+            <path d="M443 453C425 435 412 415 399 400C380 375 365 365 347 355C325 340 300 335 285 323C278 315 272 308 270 301"/>
+          </g>
+          <g class="riviere-noms">
+            <text transform="translate(82 50) rotate(66)">Meuse</text>
+            <text transform="translate(308 470) rotate(62)">Moselle</text>
+          </g>
+          <g class="relief">
+            <path d="M478 300l14-22 14 22M498 345l16-26 16 26M470 385l15-24 15 24M492 430l18-30 18 30M462 470l17-28 17 28M490 515l20-34 20 34M455 565l19-32 19 32"/>
+          </g>
+          <path class="route" d="M113 173L167 156"/>
+          <a href="#v-bataille" class="ville"><circle cx="121" cy="140" r="7"/><text x="112" y="126" text-anchor="middle">Douaumont</text></a>
+          <a href="#v-verdun" class="ville fete"><circle cx="113" cy="173" r="10"/><text x="98" y="181" text-anchor="end">Verdun</text></a>
+          <a href="#v-etain" class="ville fete"><circle cx="167" cy="156" r="10"/><text x="183" y="163">Étain</text></a>
+          <a href="#v-madine" class="ville"><circle cx="190" cy="248" r="7"/><text x="190" y="233" text-anchor="middle">Madine</text></a>
+          <a href="#v-mihiel" class="ville"><circle cx="146" cy="260" r="7"/><text x="134" y="256" text-anchor="end">St-Mihiel</text></a>
+          <a href="#v-mihiel" class="ville"><circle cx="156" cy="300" r="7"/><text x="168" y="299">Commercy</text></a>
+          <a href="#v-bar" class="ville"><circle cx="65" cy="297" r="7"/><text x="65" y="326" text-anchor="middle">Bar-le-Duc</text></a>
+          <a href="#v-metz" class="ville"><circle cx="280" cy="186" r="7"/><text x="294" y="193">Metz</text></a>
+          <a href="#v-nancy" class="ville"><circle cx="281" cy="322" r="7"/><text x="298" y="319">Nancy</text></a>
+          <a href="#v-vosges" class="ville"><circle cx="428" cy="521" r="7"/><text x="428" y="502" text-anchor="middle">Gérardmer</text></a>
+        </svg>
+      </div>
+
+      <ol class="visites">
+        <li id="v-verdun">
+          <h3>Verdun</h3><span class="temps">sur place</span>
+          <p>La citadelle souterraine, la cathédrale et une balade au bord de la Meuse, quai de Londres.</p>
+        </li>
+        <li id="v-bataille">
+          <h3>Le champ de bataille</h3><span class="temps">15 min</span>
+          <p>L'ossuaire et le fort de Douaumont, le Mémorial de Verdun. Une visite forte, à faire au calme.</p>
+        </li>
+        <li id="v-etain">
+          <h3>Étain</h3><span class="temps">25 min</span>
+          <p>L'église Saint-Martin et sa Pietà, attribuée au sculpteur lorrain Ligier Richier.</p>
+        </li>
+        <li id="v-mihiel">
+          <h3>Saint-Mihiel et Commercy</h3><span class="temps">40 à 55 min</span>
+          <p>Le Sépulcre de Ligier Richier pour la première, les madeleines pour la seconde.</p>
+        </li>
+        <li id="v-madine">
+          <h3>Le lac de Madine</h3><span class="temps">45 min</span>
+          <p>Baignade, vélo et voile, avec la butte de Montsec juste à côté pour la vue.</p>
+        </li>
+        <li id="v-bar">
+          <h3>Bar-le-Duc</h3><span class="temps">50 min</span>
+          <p>La ville haute et ses façades Renaissance, sur les traces des ducs de Bar.</p>
+        </li>
+        <li id="v-metz">
+          <h3>Metz</h3><span class="temps">1 h</span>
+          <p>La cathédrale Saint-Étienne et ses immenses vitraux, dont ceux de Chagall, puis le Centre Pompidou-Metz.</p>
+        </li>
+        <li id="v-nancy">
+          <h3>Nancy</h3><span class="temps">1 h 30</span>
+          <p>La place Stanislas, inscrite au patrimoine mondial de l'Unesco, et l'Art nouveau de la villa Majorelle.</p>
+        </li>
+        <li id="v-vosges">
+          <h3>Gérardmer et les Vosges</h3><span class="temps">2 h 45</span>
+          <p>Un lac de montagne, la route des Crêtes et le Hohneck. Parfait pour deux ou trois jours de plus.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="gouter">
+    <div class="cadre gouter-grille">
+      <img src="images/mirabelles.svg" alt="" loading="lazy" width="550" height="335">
+      <div>
+        <h2>À goûter absolument</h2>
+        <p class="chapo">Vous tombez bien : fin août, c'est la pleine saison de la mirabelle.</p>
+        <dl>
+          <div><dt>Mirabelle de Lorraine</dt><dd>fraîche, en tarte ou en eau-de-vie</dd></div>
+          <div><dt>Dragées de Verdun</dt><dd>une spécialité de la ville depuis le Moyen Âge</dd></div>
+          <div><dt>Madeleine de Commercy</dt><dd>encore tiède, si possible</dd></div>
+          <div><dt>Bergamote de Nancy</dt><dd>le petit bonbon carré et doré</dd></div>
+          <div><dt>Confiture de Bar-le-Duc</dt><dd>des groseilles épépinées à la plume d'oie</dd></div>
+          <div><dt>Quiche et pâté lorrains</dt><dd>et pas de fromage dans la quiche</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <div class="cadre">
+      <h2>Serez-vous des nôtres ?</h2>
+      <p class="chapo">Que vous puissiez venir ou non, merci de nous répondre avec le formulaire. Cela nous aide beaucoup pour l'organisation.</p>
+      <div id="rsvp-action">
+        <button class="bouton bouton-nuit" type="button" disabled>Le formulaire arrive bientôt</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="monogramme" data-monogramme><span>F</span><i>&amp;</i><span>P</span></div>
+  <p>21 août 2027, Étain et Verdun</p>
+</footer>
+
+<script src="reglages.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
