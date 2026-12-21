@@ -176,7 +176,7 @@ h1 span { display: block; white-space: nowrap; }
 .heure { font: 400 2rem/1 var(--titre); font-variant-numeric: lining-nums; color: #ffdf9f; }
 h4 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
 
-#provisoire, .lorraine .chapo { max-width: none; }
+#provisoire, .lorraine .chapo { max-width: none; text-align: justify; hyphens: auto; }
 
 /* Visiter la Lorraine */
 .lorraine-grille {
