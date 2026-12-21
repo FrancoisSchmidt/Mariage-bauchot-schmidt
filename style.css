@@ -158,6 +158,7 @@ h1 span { display: block; white-space: nowrap; }
 .trajet svg { display: block; width: 100%; max-width: 17rem; margin: 0 auto .5rem; overflow: visible; }
 .trajet path { fill: none; stroke: var(--or); stroke-width: 5; stroke-linecap: round; stroke-dasharray: .1 12; }
 .trajet circle { fill: var(--rouge); }
+.trajet .trajet-mobile { display: none; }
 
 /* Déroulé */
 .deroule { background: var(--rouge); color: var(--blanc); }
@@ -175,7 +176,7 @@ h1 span { display: block; white-space: nowrap; }
 .heure { font: 400 2rem/1 var(--titre); font-variant-numeric: lining-nums; color: #ffdf9f; }
 h4 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
 
-#provisoire { max-width: none; }
+#provisoire, .lorraine .chapo { max-width: none; }
 
 /* Visiter la Lorraine */
 .lorraine-grille {
@@ -205,8 +206,9 @@ h4 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
 a.ville:hover text { text-decoration: underline; }
 .visites > li {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: .35rem 1.5rem;
+  grid-template-columns: 11rem 1fr;
+  grid-template-rows: auto auto 1fr;
+  gap: .25rem 1.5rem;
   align-items: baseline;
   padding: 1.35rem 1rem;
   scroll-margin-block: 30vh;
@@ -214,13 +216,13 @@ a.ville:hover text { text-decoration: underline; }
 }
 .visites > li + li { border-top: 1px solid #e3e0d6; }
 .visites > li:target { background: var(--or-pale); }
-.visites p { grid-column: 1 / -1; }
+.visites img { display: block; align-self: start; grid-row: 1 / 4; width: 100%; height: auto; }
 .visites ul {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: .3rem 1.5rem;
-  margin: .4rem 0 0;
+  margin: .75rem 0 0;
   padding: 0 0 0 1.1rem;
   line-height: 1.4;
 }
@@ -275,12 +277,18 @@ footer p { margin-top: .5rem; }
   h1 { font-size: clamp(3.25rem, 17vw, 6rem); }
   .compteur { justify-content: space-between; max-width: 26rem; }
   .lieux-grille, .programme, .lorraine-grille, .gouter-grille { grid-template-columns: 1fr; }
-  .trajet svg { max-width: 13rem; }
+  .trajet { display: flex; align-items: center; gap: 1.25rem; text-align: left; }
+  .trajet .trajet-large { display: none; }
+  .trajet .trajet-mobile { display: block; flex: none; width: 3.5rem; margin: 0; }
   .carte { position: static; }
   .ville text { font-size: 20px; }
+  .visites > li { padding-inline: 0; }
   .gouter-grille img { max-width: 20rem; }
 }
 @media (max-width: 520px) {
+  .visites > li { grid-template-columns: 1fr auto; grid-template-rows: none; }
+  .visites img { grid-row: auto; grid-column: 1 / -1; margin-bottom: .75rem; }
+  .visites p { grid-column: 1 / -1; }
   .etape-ville li { grid-template-columns: 5.25rem 1fr; }
   .heure { font-size: 1.625rem; }
   dl { grid-template-columns: 1fr; }
