@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Playfair:ital,opsz,wght@0,5..1200,400;1,5..1200,400&display=swap">
   <!-- Augmentez les numéros ?v= à chaque modification d'un de ces fichiers :
        les téléphones chargent alors la nouvelle version au lieu de celle gardée en mémoire -->
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script src="acces.js?v=3"></script>
 </head>
 <body>
@@ -281,45 +281,22 @@
       <p class="chapo">Que vous puissiez venir ou non, merci de nous répondre avec le formulaire. Cela nous aide beaucoup pour l'orga&shy;ni&shy;sa&shy;tion.</p>
       <!-- Le bouton s'affiche tant que adresseFormulaire est vide dans reglages.js -->
       <p id="rsvp-attente"><button class="bouton bouton-nuit" type="button" disabled>Le formulaire arrive bientôt</button></p>
-      <form id="reponse" class="reponse" hidden>
+      <!-- Étape 1 : l'invité donne son nom, le script Google cherche son foyer dans la liste -->
+      <form id="recherche" class="reponse" hidden>
         <div class="champ">
-          <label for="r-nom">Votre nom et prénom</label>
-          <input id="r-nom" name="nom" autocomplete="name" maxlength="150" required>
+          <label for="r-nom">Votre prénom et votre nom</label>
+          <input id="r-nom" name="nom" autocomplete="name" maxlength="150" required aria-describedby="r-aide recherche-erreur">
+          <p id="r-aide" class="aide">Comme sur votre invitation. Une seule réponse suffit pour tout votre foyer.</p>
         </div>
-        <fieldset class="champ">
-          <legend>Serez-vous présent ?</legend>
-          <label class="choix"><input type="radio" name="presence" value="oui" required> Oui, avec plaisir</label>
-          <label class="choix"><input type="radio" name="presence" value="non"> Non, je ne pourrai pas venir</label>
-        </fieldset>
-        <!-- Affiché seulement si l'invité vient -->
-        <fieldset id="r-details" hidden disabled>
-          <div class="champ champ-double">
-            <div>
-              <label for="r-adultes">Adultes, vous compris</label>
-              <input id="r-adultes" name="adultes" type="number" inputmode="numeric" min="1" max="20" value="1" required>
-            </div>
-            <div>
-              <label for="r-enfants">Enfants</label>
-              <input id="r-enfants" name="enfants" type="number" inputmode="numeric" min="0" max="20" value="0" required>
-            </div>
-          </div>
-          <div class="champ">
-            <label for="r-accompagnants">Noms des personnes qui vous accompagnent <span>(facultatif)</span></label>
-            <textarea id="r-accompagnants" name="accompagnants" rows="2" maxlength="1000"></textarea>
-          </div>
-          <!-- Affiché seulement dans la version « complet » -->
-          <fieldset id="r-repas" hidden disabled>
-            <div class="champ" role="radiogroup" aria-labelledby="r-diner">
-              <p id="r-diner" class="intitule">Resterez-vous au dîner ?</p>
-              <label class="choix"><input type="radio" name="diner" value="oui" required> Oui</label>
-              <label class="choix"><input type="radio" name="diner" value="non"> Non</label>
-            </div>
-            <div class="champ">
-              <label for="r-allergies">Allergies, repas végétarien ou autre régime <span>(facultatif)</span></label>
-              <textarea id="r-allergies" name="allergies" rows="2" maxlength="1000"></textarea>
-            </div>
-          </fieldset>
-        </fieldset>
+        <!-- Piège à robots, invisible pour les invités -->
+        <div class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label></div>
+        <p id="recherche-erreur" class="reponse-erreur" role="alert"></p>
+        <button class="bouton bouton-nuit" type="submit">Continuer</button>
+      </form>
+      <!-- Étape 2 : les personnes du foyer sont ajoutées par script.js -->
+      <form id="reponse" class="reponse" tabindex="-1" hidden>
+        <p id="deja-repondu" class="aide" hidden>Nous avons déjà reçu une réponse pour votre foyer. Celle-ci la remplacera.</p>
+        <div id="personnes"></div>
         <div class="champ">
           <label for="r-contact">Votre e-mail ou téléphone</label>
           <input id="r-contact" name="contact" maxlength="150" required>
@@ -328,16 +305,15 @@
           <label for="r-message">Un petit mot pour nous <span>(facultatif)</span></label>
           <textarea id="r-message" name="message" rows="3" maxlength="2000"></textarea>
         </div>
-        <!-- Piège à robots, invisible pour les invités -->
-        <div class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label></div>
         <p id="reponse-erreur" class="reponse-erreur" role="alert"></p>
         <button class="bouton bouton-nuit" type="submit">Envoyer ma réponse</button>
+        <button class="retour" type="button" data-recommencer>Changer de nom</button>
       </form>
       <div id="reponse-merci" class="reponse" tabindex="-1" hidden>
         <h3>Merci, c'est noté !</h3>
         <p id="reponse-merci-texte"></p>
-        <p>Si vos plans changent, renvoyez simplement une réponse : nous garderons la dernière.</p>
-        <button class="bouton bouton-nuit" type="button" id="reponse-autre">Envoyer une autre réponse</button>
+        <p>Si vos plans changent, renvoyez simplement une réponse : elle remplacera la précédente.</p>
+        <button class="bouton bouton-nuit" type="button" data-recommencer>Envoyer une autre réponse</button>
       </div>
     </div>
   </section>
@@ -352,6 +328,6 @@
 <a class="remonter" id="remonter" href="#haut" aria-label="Remonter en haut de la page" title="Remonter"><img src="images/alerion.svg" alt=""></a>
 
 <script src="reglages.js?v=6"></script>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>

@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Liste des invités et réponses : jamais dans ce dépôt public
+*.xlsx
+*.xls
+*.csv
+*.ods

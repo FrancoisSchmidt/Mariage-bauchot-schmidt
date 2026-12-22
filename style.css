@@ -363,7 +363,12 @@ dt { font-family: var(--titre); font-size: 1.4375rem; color: var(--rouge); line-
 .reponse textarea { resize: vertical; }
 .reponse .choix { display: flex; align-items: center; gap: .75rem; margin: 0; padding: .45rem 0; font-weight: 400; cursor: pointer; }
 .reponse .choix input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--rouge); }
-.champ-double { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1.5rem; }
+.reponse .aide { margin-top: .5rem; text-align: left; }
+#deja-repondu { margin: 0 0 1.75rem; padding: .9rem 1.1rem; background: var(--or-pale); }
+#reponse:focus { outline: none; }
+.personne { margin-bottom: 2rem; border-bottom: 3px solid var(--or); padding-bottom: .5rem; }
+.personne h3 { margin-bottom: 1rem; color: var(--rouge); }
+.reponse .retour { display: block; margin: 1rem auto 0; padding: .4rem; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
 .reponse .piege { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .reponse-erreur { color: var(--rouge); font-weight: 500; }
 .reponse-erreur:not(:empty) { margin-bottom: 1rem; }

@@ -90,65 +90,173 @@ function afficherContenus() {
 afficherContenus();
 document.addEventListener('acces-ouvert', afficherContenus);
 
-// Formulaire de réponse : envoyé au script Google, qui l'ajoute au tableau
+// Formulaire de réponse, en deux étapes. La liste des invités reste chez Google :
+// le site ne reçoit que les personnes du foyer trouvé.
+const recherche = document.getElementById('recherche');
 const reponse = document.getElementById('reponse');
 const merci = document.getElementById('reponse-merci');
+const zonePersonnes = document.getElementById('personnes');
+let foyer = [];
 
-function afficherChamps() {
-  const montrer = (id, oui) => {
-    const groupe = document.getElementById(id);
-    groupe.hidden = !oui;
-    groupe.disabled = !oui; // un champ masqué n'est ni obligatoire ni envoyé
-  };
-  montrer('r-details', reponse.elements.presence.value === 'oui');
-  montrer('r-repas', document.documentElement.dataset.acces !== 'soiree');
-}
+const NON_TROUVE =
+  "Nous n'avons pas trouvé ce nom dans la liste des invités. Vérifiez l'orthographe, avec le prénom et le nom. Si cela ne marche toujours pas, contactez-nous directement.";
 
 document.getElementById('rsvp-attente').hidden = Boolean(REGLAGES.adresseFormulaire);
-reponse.hidden = !REGLAGES.adresseFormulaire;
-reponse.addEventListener('change', afficherChamps);
-document.addEventListener('acces-ouvert', afficherChamps);
-afficherChamps();
+recherche.hidden = !REGLAGES.adresseFormulaire;
 
-reponse.addEventListener('submit', async (evenement) => {
-  evenement.preventDefault();
-  const bouton = reponse.querySelector('[type=submit]');
-  const erreur = document.getElementById('reponse-erreur');
+function montrerEtape(etape) {
+  [recherche, reponse, merci].forEach((bloc) => {
+    bloc.hidden = bloc !== etape;
+  });
+  const cible = etape === recherche ? recherche.elements.nom : etape;
+  cible.focus({ preventScroll: true });
+  document.getElementById('rsvp').scrollIntoView();
+}
+
+async function interroger(donnees) {
+  // Sans en-tête particulier : le script Google refuserait la requête sinon
+  const retour = await fetch(REGLAGES.adresseFormulaire, {
+    method: 'POST',
+    body: JSON.stringify(donnees),
+  });
+  const resultat = await retour.json();
+  if (!resultat.ok) throw new Error('Demande refusée');
+  return resultat;
+}
+
+// Bloque le bouton et affiche les erreurs pendant l'échange avec Google
+async function envoyer(formulaire, attente, echec, action) {
+  const bouton = formulaire.querySelector('[type=submit]');
   if (bouton.disabled) return;
-  const donnees = Object.fromEntries(new FormData(reponse));
-  donnees.version = document.documentElement.dataset.acces || 'complet';
+  const erreur = formulaire.querySelector('.reponse-erreur');
+  const libelle = bouton.textContent;
   bouton.disabled = true;
-  bouton.textContent = 'Envoi en cours…';
+  bouton.textContent = attente;
   erreur.textContent = '';
   try {
-    // Sans en-tête particulier : le script Google refuserait la requête sinon
-    const retour = await fetch(REGLAGES.adresseFormulaire, {
-      method: 'POST',
-      body: JSON.stringify(donnees),
-    });
-    if (!(await retour.json()).ok) throw new Error('Réponse refusée');
-    document.getElementById('reponse-merci-texte').textContent =
-      donnees.presence === 'oui'
-        ? 'Votre réponse est bien enregistrée. Nous avons hâte de vous voir !'
-        : 'Votre réponse est bien enregistrée. Vous nous manquerez !';
-    reponse.hidden = true;
-    merci.hidden = false;
-    merci.focus();
+    erreur.textContent = (await action()) || '';
   } catch {
-    erreur.textContent =
-      "L'envoi n'a pas pu être confirmé. Vérifiez votre connexion, puis réessayez. Vos réponses sont toujours dans le formulaire.";
+    erreur.textContent = echec;
   } finally {
     bouton.disabled = false;
-    bouton.textContent = 'Envoyer ma réponse';
+    bouton.textContent = libelle;
   }
+}
+
+// Une question par oui ou non
+function creerQuestion(intitule, nom, oui, non) {
+  const groupe = creer('fieldset', '', 'champ');
+  groupe.append(creer('legend', insecable(intitule)));
+  [['oui', oui], ['non', non]].forEach(([valeur, texte]) => {
+    const choix = creer('label', '', 'choix');
+    const bouton = creer('input');
+    Object.assign(bouton, { type: 'radio', name: nom, value: valeur, required: true });
+    choix.append(bouton, ` ${texte}`);
+    groupe.append(choix);
+  });
+  return groupe;
+}
+
+function creerChampTexte(intitule, nom, longueur, facultatif) {
+  const champ = creer('div', '', 'champ');
+  const etiquette = creer('label', `${intitule} `);
+  if (facultatif) etiquette.append(creer('span', '(facultatif)'));
+  const saisie = creer('input');
+  Object.assign(saisie, { id: `r-${nom}`, name: nom, maxLength: longueur, autocomplete: 'off' });
+  etiquette.htmlFor = saisie.id;
+  champ.append(etiquette, saisie);
+  return champ;
+}
+
+// Un bloc masqué n'est ni obligatoire ni envoyé
+function basculer(bloc, visible) {
+  bloc.hidden = !visible;
+  bloc.disabled = !visible;
+}
+
+function creerPersonne(personne, i) {
+  const bloc = creer('div', '', 'personne');
+  bloc.setAttribute('role', 'group');
+  bloc.setAttribute('aria-label', personne.nom);
+  const presence = creerQuestion('Présence', `vient-${i}`, 'Vient avec plaisir', 'Ne pourra pas venir');
+  const details = creer('fieldset');
+  if (personne.aPreciser) details.append(creerChampTexte('Son prénom et son nom', `nom-${i}`, 150, true));
+  let repas;
+  if (personne.diner) {
+    repas = creer('fieldset');
+    repas.append(creerChampTexte('Allergies, repas végétarien ou autre régime', `allergies-${i}`, 1000, true));
+    details.append(creerQuestion('Dîner', `diner-${i}`, 'Reste au dîner', 'Ne reste pas au dîner'), repas);
+  }
+  const actualiserBloc = () => {
+    const choisi = (nom) => bloc.querySelector(`[name="${nom}-${i}"]:checked`)?.value;
+    basculer(details, choisi('vient') === 'oui');
+    if (repas) basculer(repas, choisi('diner') === 'oui');
+  };
+  bloc.append(creer('h3', personne.nom), presence, details);
+  bloc.addEventListener('change', actualiserBloc);
+  actualiserBloc();
+  return bloc;
+}
+
+recherche.addEventListener('submit', (evenement) => {
+  evenement.preventDefault();
+  envoyer(
+    recherche,
+    'Recherche en cours…',
+    "La recherche n'a pas fonctionné. Vérifiez votre connexion, puis réessayez.",
+    async () => {
+      const donnees = Object.fromEntries(new FormData(recherche));
+      const resultat = await interroger({ action: 'chercher', ...donnees });
+      if (!resultat.trouve) return NON_TROUVE;
+      foyer = resultat.personnes;
+      reponse.reset();
+      reponse.querySelector('.reponse-erreur').textContent = '';
+      zonePersonnes.replaceChildren(...foyer.map(creerPersonne));
+      document.getElementById('deja-repondu').hidden = !resultat.dejaRepondu;
+      montrerEtape(reponse);
+    },
+  );
 });
 
-document.getElementById('reponse-autre').addEventListener('click', () => {
-  reponse.reset();
-  afficherChamps();
-  merci.hidden = true;
-  reponse.hidden = false;
-  reponse.elements.nom.focus();
+reponse.addEventListener('submit', (evenement) => {
+  evenement.preventDefault();
+  envoyer(
+    reponse,
+    'Envoi en cours…',
+    "L'envoi n'a pas pu être confirmé. Vérifiez votre connexion, puis réessayez. Vos réponses sont toujours dans le formulaire.",
+    async () => {
+      const champs = new FormData(reponse);
+      const personnes = foyer.map(({ id }, i) => ({
+        id,
+        vient: champs.get(`vient-${i}`),
+        diner: champs.get(`diner-${i}`),
+        allergies: champs.get(`allergies-${i}`),
+        nomPrecise: champs.get(`nom-${i}`),
+      }));
+      const resultat = await interroger({
+        action: 'repondre',
+        nom: recherche.elements.nom.value,
+        site: recherche.elements.site.value,
+        contact: champs.get('contact'),
+        message: champs.get('message'),
+        personnes,
+      });
+      if (!resultat.trouve) return NON_TROUVE;
+      document.getElementById('reponse-merci-texte').textContent = personnes.some(
+        ({ vient }) => vient === 'oui',
+      )
+        ? 'Votre réponse est bien enregistrée. Nous avons hâte de vous voir !'
+        : 'Votre réponse est bien enregistrée. Vous nous manquerez !';
+      montrerEtape(merci);
+    },
+  );
+});
+
+document.querySelectorAll('[data-recommencer]').forEach((bouton) => {
+  bouton.addEventListener('click', () => {
+    recherche.reset();
+    montrerEtape(recherche);
+  });
 });
 
 // Compte à rebours
