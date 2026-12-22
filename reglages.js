@@ -46,7 +46,7 @@ const REGLAGES = {
     {
       ville: "Verdun",
       etapes: [
-        { heure: "17h30", titre: "Vin d'honneur", detail: "Au Centre mondial de la Paix." },
+        { heure: "17h30", titre: "Vin d'honneur", detail: "Dans les jardins du centre mondial de la Paix." },
         { heure: "20h00", titre: "Dîner", detail: "Repas faits à partir de produits locaux de Meuse.", pour: "complet" },
         { heure: "20h00", titre: "Pause dîner", detail: "Le temps de goûter une bonne table de Verdun.", pour: "soiree" },
         { heure: "22h30", titre: "Dessert et ouverture du bal", detail: "Miam.", pour: "complet" },
