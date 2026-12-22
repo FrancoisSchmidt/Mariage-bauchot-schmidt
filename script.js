@@ -101,8 +101,37 @@ let foyer = [];
 const NON_TROUVE =
   "Nous n'avons pas trouvé ce nom dans la liste des invités. Vérifiez l'orthographe, avec le prénom et le nom. Si cela ne marche toujours pas, contactez-nous directement.";
 
-document.getElementById('rsvp-attente').hidden = Boolean(REGLAGES.adresseFormulaire);
-recherche.hidden = !REGLAGES.adresseFormulaire;
+// Date limite : le formulaire reste ouvert jusqu'à la fin de ce jour, heure de Paris
+const dateLimite =
+  /^\d{4}-\d{2}-\d{2}$/.test(REGLAGES.dateLimiteReponse) && Date.parse(REGLAGES.dateLimiteReponse)
+    ? REGLAGES.dateLimiteReponse
+    : '';
+if (REGLAGES.dateLimiteReponse && !dateLimite) {
+  console.error('dateLimiteReponse doit être au format année-mois-jour, par exemple 2027-06-01');
+}
+
+const reponsesCloses = () =>
+  Boolean(dateLimite) &&
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()) > dateLimite;
+
+function afficherDisponibilite() {
+  const closes = reponsesCloses();
+  const ouvert = REGLAGES.adresseFormulaire && !closes;
+  document.getElementById('rsvp-attente').hidden = Boolean(ouvert || closes);
+  document.getElementById('rsvp-intro').hidden = closes;
+  recherche.hidden = !ouvert;
+  if (closes) reponse.hidden = true;
+  if (!dateLimite) return;
+  const jour = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' })
+    .format(new Date(dateLimite))
+    .replace(/^1 /, '1er ');
+  const ligne = document.getElementById('rsvp-limite');
+  ligne.textContent = closes
+    ? `Les réponses étaient attendues avant le ${jour}. Le formulaire est maintenant fermé : contactez-nous directement.`.replace(' :', '\u00a0:')
+    : `Merci de répondre avant le ${jour}.`;
+  ligne.hidden = false;
+}
+afficherDisponibilite();
 
 function montrerEtape(etape) {
   [recherche, reponse, merci].forEach((bloc) => {
@@ -128,6 +157,7 @@ async function interroger(donnees) {
 async function envoyer(formulaire, attente, echec, action) {
   const bouton = formulaire.querySelector('[type=submit]');
   if (bouton.disabled) return;
+  if (reponsesCloses()) return afficherDisponibilite(); // page restée ouverte après la date
   const erreur = formulaire.querySelector('.reponse-erreur');
   const libelle = bouton.textContent;
   bouton.disabled = true;
@@ -254,6 +284,11 @@ reponse.addEventListener('submit', (evenement) => {
 
 document.querySelectorAll('[data-recommencer]').forEach((bouton) => {
   bouton.addEventListener('click', () => {
+    if (reponsesCloses()) {
+      merci.hidden = true;
+      afficherDisponibilite();
+      return;
+    }
     recherche.reset();
     montrerEtape(recherche);
   });

@@ -339,6 +339,7 @@ dt { font-family: var(--titre); font-size: 1.4375rem; color: var(--rouge); line-
 /* Réponse */
 .rsvp { background: var(--or); text-align: center; }
 .rsvp .chapo { text-align-last: center; }
+.rsvp-limite { margin-top: 1rem; font-size: 1.1875rem; font-weight: 700; text-align: center; text-wrap: balance; }
 #rsvp-attente { margin-top: 2.25rem; text-align: center; }
 .rsvp .bouton:not(:disabled) { cursor: pointer; }
 .reponse {

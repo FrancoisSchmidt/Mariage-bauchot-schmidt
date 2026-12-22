@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Playfair:ital,opsz,wght@0,5..1200,400;1,5..1200,400&display=swap">
   <!-- Augmentez les numéros ?v= à chaque modification d'un de ces fichiers :
        les téléphones chargent alors la nouvelle version au lieu de celle gardée en mémoire -->
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <script src="acces.js?v=3"></script>
 </head>
 <body>
@@ -278,7 +278,8 @@
   <section class="rsvp" id="rsvp">
     <div class="cadre">
       <h2>Serez-vous des nôtres ?</h2>
-      <p class="chapo">Que vous puissiez venir ou non, merci de nous répondre avec le formulaire. Cela nous aide beaucoup pour l'orga&shy;ni&shy;sa&shy;tion.</p>
+      <p id="rsvp-limite" class="rsvp-limite" hidden></p>
+      <p id="rsvp-intro" class="chapo">Que vous puissiez venir ou non, merci de nous répondre avec le formulaire. Cela nous aide beaucoup pour l'orga&shy;ni&shy;sa&shy;tion.</p>
       <!-- Le bouton s'affiche tant que adresseFormulaire est vide dans reglages.js -->
       <p id="rsvp-attente"><button class="bouton bouton-nuit" type="button" disabled>Le formulaire arrive bientôt</button></p>
       <!-- Étape 1 : l'invité donne son nom, le script Google cherche son foyer dans la liste -->
@@ -327,7 +328,7 @@
 
 <a class="remonter" id="remonter" href="#haut" aria-label="Remonter en haut de la page" title="Remonter"><img src="images/alerion.svg" alt=""></a>
 
-<script src="reglages.js?v=6"></script>
-<script src="script.js?v=7"></script>
+<script src="reglages.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

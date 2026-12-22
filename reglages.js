@@ -10,6 +10,12 @@ const REGLAGES = {
   // Tant que c'est vide, le site indique que le formulaire arrive bientôt.
   adresseFormulaire: "https://script.google.com/macros/s/AKfycbxEB7zrkxfFfpmVqT2nAVY3Y4rl7qISnDHZl1b9Fph6dh98qlQk1SFNG30Sl08ABxsYUQ/exec",
 
+  // Dernier jour pour répondre, au format année-mois-jour. Exemple : "2027-06-01"
+  // Le site affiche « Merci de répondre avant le 1er juin 2027. » et le formulaire
+  // se ferme tout seul à la fin de cette journée, à minuit (heure française).
+  // Laissez vide pour ne pas mettre de date limite.
+  dateLimiteReponse: "2027-03-15",
+
   // Le site a deux versions, selon le mot de passe saisi :
   //   "complet" : les invités de toute la journée ;
   //   "soiree"  : les invités de la cérémonie, du vin d'honneur et de la soirée.
