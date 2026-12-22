@@ -33,15 +33,6 @@ function afficherContenus() {
   const version = document.documentElement.dataset.acces || 'complet';
   const visible = ({ pour }) => !pour || pour === version;
 
-  // Formulaire de réponse
-  const formulaire =
-    version === 'soiree' ? REGLAGES.lienGoogleFormSoiree : REGLAGES.lienGoogleForm;
-  if (formulaire) {
-    document
-      .getElementById('rsvp-action')
-      .replaceChildren(creerLien('Répondre au formulaire', formulaire, 'bouton bouton-nuit'));
-  }
-
   // Déroulé
   document.getElementById('programme').replaceChildren(
     ...REGLAGES.deroule.map(({ ville, etapes }) => {
@@ -98,6 +89,67 @@ function afficherContenus() {
 }
 afficherContenus();
 document.addEventListener('acces-ouvert', afficherContenus);
+
+// Formulaire de réponse : envoyé au script Google, qui l'ajoute au tableau
+const reponse = document.getElementById('reponse');
+const merci = document.getElementById('reponse-merci');
+
+function afficherChamps() {
+  const montrer = (id, oui) => {
+    const groupe = document.getElementById(id);
+    groupe.hidden = !oui;
+    groupe.disabled = !oui; // un champ masqué n'est ni obligatoire ni envoyé
+  };
+  montrer('r-details', reponse.elements.presence.value === 'oui');
+  montrer('r-repas', document.documentElement.dataset.acces !== 'soiree');
+}
+
+document.getElementById('rsvp-attente').hidden = Boolean(REGLAGES.adresseFormulaire);
+reponse.hidden = !REGLAGES.adresseFormulaire;
+reponse.addEventListener('change', afficherChamps);
+document.addEventListener('acces-ouvert', afficherChamps);
+afficherChamps();
+
+reponse.addEventListener('submit', async (evenement) => {
+  evenement.preventDefault();
+  const bouton = reponse.querySelector('[type=submit]');
+  const erreur = document.getElementById('reponse-erreur');
+  if (bouton.disabled) return;
+  const donnees = Object.fromEntries(new FormData(reponse));
+  donnees.version = document.documentElement.dataset.acces || 'complet';
+  bouton.disabled = true;
+  bouton.textContent = 'Envoi en cours…';
+  erreur.textContent = '';
+  try {
+    // Sans en-tête particulier : le script Google refuserait la requête sinon
+    const retour = await fetch(REGLAGES.adresseFormulaire, {
+      method: 'POST',
+      body: JSON.stringify(donnees),
+    });
+    if (!(await retour.json()).ok) throw new Error('Réponse refusée');
+    document.getElementById('reponse-merci-texte').textContent =
+      donnees.presence === 'oui'
+        ? 'Votre réponse est bien enregistrée. Nous avons hâte de vous voir !'
+        : 'Votre réponse est bien enregistrée. Vous nous manquerez !';
+    reponse.hidden = true;
+    merci.hidden = false;
+    merci.focus();
+  } catch {
+    erreur.textContent =
+      "L'envoi n'a pas pu être confirmé. Vérifiez votre connexion, puis réessayez. Vos réponses sont toujours dans le formulaire.";
+  } finally {
+    bouton.disabled = false;
+    bouton.textContent = 'Envoyer ma réponse';
+  }
+});
+
+document.getElementById('reponse-autre').addEventListener('click', () => {
+  reponse.reset();
+  afficherChamps();
+  merci.hidden = true;
+  reponse.hidden = false;
+  reponse.elements.nom.focus();
+});
 
 // Compte à rebours
 const cible = new Date(REGLAGES.dateMariage).getTime();

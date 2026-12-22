@@ -5,20 +5,16 @@
    ========================================================== */
 
 const REGLAGES = {
-  // Lien du Google Form, à coller entre les guillemets.
-  // Exemple : "https://forms.gle/abc123"
-  // Tant que c'est vide, le bouton indique que le formulaire arrive bientôt.
-  lienGoogleForm: "",
+  // Adresse du script Google qui reçoit les réponses, à coller entre les guillemets.
+  // Elle commence par https://script.google.com/macros/s/ et finit par /exec
+  // Tant que c'est vide, le site indique que le formulaire arrive bientôt.
+  adresseFormulaire: "https://script.google.com/macros/s/AKfycbxEB7zrkxfFfpmVqT2nAVY3Y4rl7qISnDHZl1b9Fph6dh98qlQk1SFNG30Sl08ABxsYUQ/exec",
 
   // Le site a deux versions, selon le mot de passe saisi :
   //   "complet" : les invités de toute la journée ;
   //   "soiree"  : les invités de la cérémonie, du vin d'honneur et de la soirée.
   // Plus bas, une ligne avec  pour: "complet"  ou  pour: "soiree"  ne s'affiche
   // que dans cette version. Sans  pour , elle s'affiche dans les deux.
-
-  // Lien du Google Form des invités de la soirée (différent du premier).
-  lienGoogleFormSoiree: "",
-
 
   // Image du monogramme : déposez-la dans le dossier "images",
   // puis indiquez son nom. Exemple : "images/monogramme.png"

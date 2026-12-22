@@ -337,7 +337,41 @@ dt { font-family: var(--titre); font-size: 1.4375rem; color: var(--rouge); line-
 /* Réponse */
 .rsvp { background: var(--or); text-align: center; }
 .rsvp .chapo { text-align-last: center; }
-#rsvp-action { margin-top: 2.25rem; }
+#rsvp-attente { margin-top: 2.25rem; text-align: center; }
+.rsvp .bouton:not(:disabled) { cursor: pointer; }
+.reponse {
+  max-width: 44rem;
+  margin: 2.25rem auto 0;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background: var(--blanc);
+  text-align: left;
+}
+.reponse fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.reponse .champ { margin-bottom: 1.5rem; }
+.reponse label, .reponse legend, .reponse .intitule { display: block; margin-bottom: .4rem; padding: 0; font-weight: 700; text-align: left; }
+.reponse label span { font-weight: 400; }
+.reponse input:not([type=radio]), .reponse textarea {
+  display: block;
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 2px solid var(--nuit);
+  border-radius: 0;
+  background: var(--blanc);
+  color: var(--nuit);
+  font: 400 1.0625rem/1.4 var(--texte);
+}
+.reponse textarea { resize: vertical; }
+.reponse .choix { display: flex; align-items: center; gap: .75rem; margin: 0; padding: .45rem 0; font-weight: 400; cursor: pointer; }
+.reponse .choix input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--rouge); }
+.champ-double { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1.5rem; }
+.reponse .piege { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.reponse-erreur { color: var(--rouge); font-weight: 500; }
+.reponse-erreur:not(:empty) { margin-bottom: 1rem; }
+.reponse [type=submit] { width: 100%; }
+#reponse-merci { text-align: center; }
+#reponse-merci:focus { outline: none; }
+#reponse-merci p { margin-top: 1rem; text-align: center; }
+#reponse-merci .bouton { margin-top: 1.75rem; }
 
 footer { padding: 3.5rem var(--marge); background: var(--nuit); color: var(--blanc); text-align: center; }
 footer .monogramme { font-size: 3.5rem; }
