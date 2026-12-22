@@ -422,6 +422,9 @@ footer :focus-visible { outline-color: var(--blanc); }
 @media (max-width: 940px) {
   .verrouille .acces { background: url('images/hero-mobile.svg?v=2') right bottom / 100% auto no-repeat var(--or); }
   .entete nav { gap: 0 1.5rem; }
+  /* Retour à la ligne forcé : le bouton est toujours seul sur la sienne */
+  .entete nav::after { content: ''; order: 1; flex-basis: 100%; }
+  .entete nav .menu-reponse { order: 2; margin-top: .35rem; }
   .hero { display: flex; flex-direction: column-reverse; align-items: stretch; min-height: 0; }
   .hero-dessin { position: static; display: block; width: 100%; min-width: 0; aspect-ratio: auto; height: auto; margin-top: -1.5rem; }
   .hero-texte { padding: 2.5rem var(--marge) 0; }
