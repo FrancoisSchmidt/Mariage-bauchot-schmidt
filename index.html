@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Playfair:ital,opsz,wght@0,5..1200,400;1,5..1200,400&display=swap">
   <!-- Augmentez les numéros ?v= à chaque modification d'un de ces fichiers :
        les téléphones chargent alors la nouvelle version au lieu de celle gardée en mémoire -->
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=15">
   <script src="acces.js?v=3"></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
     <a href="#venir">Comment venir</a>
     <a href="#lorraine">Visiter la Lorraine</a>
     <a href="#faq">Questions</a>
-    <a href="#rsvp">Répondre</a>
+    <a href="#rsvp" class="menu-reponse">Confirmer ma présence</a>
   </nav>
 </header>
 
@@ -55,7 +55,7 @@
       <img class="hero-dessin" src="images/hero.svg" alt="">
     </picture>
     <div class="hero-texte">
-      <h1>François <span><i>&amp;</i> Perrine</span></h1>
+      <h1>Perrine <span><i>&amp;</i> François</span></h1>
       <p class="hero-date">Samedi 21 août 2027, à Étain</p>
       <div class="compteur" id="compteur" role="timer" aria-label="Temps restant avant le mariage">
         <div><b data-jours>–</b>jours</div>
@@ -63,7 +63,6 @@
         <div><b data-minutes>–</b>minutes</div>
         <div><b data-secondes>–</b>secondes</div>
       </div>
-      <a class="bouton bouton-nuit" href="#rsvp">Confirmer ma présence</a>
     </div>
   </section>
 
@@ -261,8 +260,9 @@
         <dl>
           <div><dt>Mirabelle de Lorraine</dt><dd>Fraîche, en tarte, en confiture ou en eau-de-vie</dd></div>
           <div><dt>Dragées de Verdun</dt><dd>Une spécialité de la ville depuis le Moyen Âge</dd></div>
-          <div><dt>Madeleine de Commercy</dt><dd>Encore tiède, si possible</dd></div>
           <div><dt>Quiche et pâté lorrains</dt><dd>Et pas de fromage dans la quiche</dd></div>
+          <div><dt>Fuseau lorrain</dt><dd>Comme du saucisson, mais en mieux</dd></div>
+          <div><dt>Madeleine de Commercy</dt><dd>Encore tiède, si possible</dd></div>
           <div><dt>Bergamote de Nancy</dt><dd>Le petit bonbon carré et doré</dd></div>
         </dl>
       </div>
