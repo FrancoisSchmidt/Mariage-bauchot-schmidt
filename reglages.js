@@ -40,7 +40,7 @@ const REGLAGES = {
       ville: "Étain",
       etapes: [
         { heure: "14h00", titre: "Accueil des invités", detail: "Le temps de se retrouver." },
-        { heure: "14h30", titre: "Cérémonie civile", detail: "Le moment où nous nous dirons oui devant l'Etat." },
+        { heure: "14h30", titre: "Cérémonie civile", detail: "Le moment où nous nous dirons oui devant l'État." },
         { heure: "15h15", titre: "Cérémonie religieuse", detail: "Le moment où nous nous dirons oui devant Dieu." },
         { heure: "16h30", titre: "Photos, puis route vers Verdun", detail: "Une vingtaine de kilomètres." },
       ],
@@ -124,7 +124,7 @@ const REGLAGES = {
     },
     {
       question: "Où et quand faut-il arriver ?",
-      reponse: "À Étain, à l'heure d'accueil indiquée dans le déroulé. Prévoyez un peu de marge pour vous garer et saluer tout le monde.",
+      reponse: "Cf. le site",
     },
     {
       question: "Où dormir ?",

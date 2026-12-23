@@ -173,16 +173,16 @@ async function envoyer(formulaire, attente, echec, action) {
   }
 }
 
-// Une question par oui ou non
-function creerQuestion(intitule, nom, oui, non) {
+// Une question à choix unique. « choix » associe la valeur envoyée et le texte affiché.
+function creerQuestion(intitule, nom, choix) {
   const groupe = creer('fieldset', '', 'champ');
   groupe.append(creer('legend', insecable(intitule)));
-  [['oui', oui], ['non', non]].forEach(([valeur, texte]) => {
-    const choix = creer('label', '', 'choix');
+  Object.entries(choix).forEach(([valeur, texte]) => {
+    const ligne = creer('label', '', 'choix');
     const bouton = creer('input');
     Object.assign(bouton, { type: 'radio', name: nom, value: valeur, required: true });
-    choix.append(bouton, ` ${texte}`);
-    groupe.append(choix);
+    ligne.append(bouton, ` ${texte}`);
+    groupe.append(ligne);
   });
   return groupe;
 }
@@ -208,25 +208,40 @@ function creerPersonne(personne, i) {
   const bloc = creer('div', '', 'personne');
   bloc.setAttribute('role', 'group');
   bloc.setAttribute('aria-label', personne.nom);
-  const presence = creerQuestion('Présence', `vient-${i}`, 'Vient avec plaisir', 'Ne pourra pas venir');
+  const presence = creerQuestion('Présence', `vient-${i}`, {
+    oui: 'Vient avec plaisir',
+    non: 'Ne pourra pas venir',
+  });
   const details = creer('fieldset');
   if (personne.aPreciser) details.append(creerChampTexte('Son prénom et son nom', `nom-${i}`, 150, true));
   let repas;
   if (personne.diner) {
     repas = creer('fieldset');
-    repas.append(creerChampTexte('Allergies, repas végétarien ou autre régime', `allergies-${i}`, 1000, true));
-    details.append(creerQuestion('Dîner', `diner-${i}`, 'Reste au dîner', 'Ne reste pas au dîner'), repas);
+    repas.append(creerChampTexte('Allergies alimentaires ou autre régime', `allergies-${i}`, 1000, true));
+    const diner = creerQuestion('Dîner', `diner-${i}`, {
+      oui: 'Dîner',
+      vegetarien: 'Dîner végétarien',
+      non: 'Pas de dîner',
+    });
+    details.append(diner, repas);
   }
   const actualiserBloc = () => {
     const choisi = (nom) => bloc.querySelector(`[name="${nom}-${i}"]:checked`)?.value;
     basculer(details, choisi('vient') === 'oui');
-    if (repas) basculer(repas, choisi('diner') === 'oui');
+    if (repas) basculer(repas, ['oui', 'vegetarien'].includes(choisi('diner')));
   };
   bloc.append(creer('h3', personne.nom), presence, details);
   bloc.addEventListener('change', actualiserBloc);
   actualiserBloc();
   return bloc;
 }
+
+// L'hébergement est demandé une fois par foyer, dès qu'une personne vient
+function actualiserHebergement() {
+  const quelquUnVient = Boolean(reponse.querySelector('[name^="vient-"][value="oui"]:checked'));
+  basculer(document.getElementById('hebergement'), quelquUnVient);
+}
+reponse.addEventListener('change', actualiserHebergement);
 
 recherche.addEventListener('submit', (evenement) => {
   evenement.preventDefault();
@@ -242,6 +257,7 @@ recherche.addEventListener('submit', (evenement) => {
       reponse.reset();
       reponse.querySelector('.reponse-erreur').textContent = '';
       zonePersonnes.replaceChildren(...foyer.map(creerPersonne));
+      actualiserHebergement();
       document.getElementById('deja-repondu').hidden = !resultat.dejaRepondu;
       montrerEtape(reponse);
     },
@@ -267,6 +283,7 @@ reponse.addEventListener('submit', (evenement) => {
         action: 'repondre',
         nom: recherche.elements.nom.value,
         site: recherche.elements.site.value,
+        hebergement: champs.get('hebergement'),
         contact: champs.get('contact'),
         message: champs.get('message'),
         personnes,

@@ -367,6 +367,7 @@ dt { font-family: var(--titre); font-size: 1.4375rem; color: var(--rouge); line-
 .reponse .choix { display: flex; align-items: center; gap: .75rem; margin: 0; padding: .45rem 0; font-weight: 400; cursor: pointer; }
 .reponse .choix input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--rouge); }
 .reponse .aide { margin-top: .5rem; text-align: left; }
+#hebergement-detail { margin-bottom: .4rem; text-align: left; }
 #deja-repondu { margin: 0 0 1.75rem; padding: .9rem 1.1rem; background: var(--or-pale); }
 #reponse:focus { outline: none; }
 .personne { margin-bottom: 2rem; border-bottom: 3px solid var(--or); padding-bottom: .5rem; }
