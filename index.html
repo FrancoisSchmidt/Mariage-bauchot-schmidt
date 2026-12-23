@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Playfair:ital,opsz,wght@0,5..1200,400;1,5..1200,400&display=swap">
   <!-- Augmentez les numéros ?v= à chaque modification d'un de ces fichiers :
        les téléphones chargent alors la nouvelle version au lieu de celle gardée en mémoire -->
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
   <script src="acces.js?v=3"></script>
 </head>
 <body>
@@ -219,9 +219,7 @@
 
   <section class="lorraine cadre" id="lorraine">
     <h2>Visiter la Lorraine</h2>
-    <p class="chapo">Nous sommes très attachés à notre région. Si vous pouvez rester quelques jours de plus, voici par où commencer. Les temps de route sont donnés au départ de Verdun, à titre indicatif.</p>
-
-    <div class="lorraine-grille">
+    <p class="chapo">Nous sommes <strong style="text-decoration: underline;">très attachés</strong> à notre région. Si vous pouvez rester quelques jours de plus, voici par où commencer. Les temps de route sont donnés au départ de Verdun, à titre indicatif.</p>    <div class="lorraine-grille">
       <div class="carte">
         <svg viewBox="0 0 600 600" role="group" aria-label="Carte schématique de la Lorraine">
           <g class="rivieres">
@@ -230,14 +228,20 @@
             <path d="M443 453C425 435 412 415 399 400C380 375 365 365 347 355C325 340 300 335 285 323C278 315 272 308 270 301"/>
           </g>
           <g class="riviere-noms">
-            <text transform="translate(82 50) rotate(66)">Meuse</text>
+            <text transform="translate(128 198) rotate(63)">Meuse</text>
             <text transform="translate(308 470) rotate(62)">Moselle</text>
           </g>
           <g class="relief">
             <path d="M478 300l14-22 14 22M498 345l16-26 16 26M470 385l15-24 15 24M492 430l18-30 18 30M462 470l17-28 17 28M490 515l20-34 20 34M455 565l19-32 19 32"/>
           </g>
+          <!-- Tracé simplifié de la ligne Maginot -->
+          <path class="maginot" d="M81 37L173 80L278 90L320 115L390 183L528 208"/>
+          <text class="maginot-nom" transform="translate(400 176) rotate(10)">Ligne Maginot</text>
           <path class="route" d="M113 173L167 156"/>
-          <a href="#v-bataille" class="ville"><circle cx="121" cy="140" r="7"/><text x="112" y="126" text-anchor="middle">Douaumont</text></a>
+          <a href="#v-maginot" class="ville"><circle cx="81" cy="37" r="7"/><text x="94" y="36">La Ferté</text></a>
+          <a href="#v-maginot" class="ville"><circle cx="173" cy="80" r="7"/><text x="180" y="70">Fermont</text></a>
+          <a href="#v-maginot" class="ville"><circle cx="320" cy="115" r="7"/><text x="334" y="112">Hackenberg</text></a>
+          <a href="#v-bataille" class="ville"><circle cx="121" cy="140" r="7"/><text x="109" y="144" text-anchor="end">Douaumont</text></a>
           <a href="#v-verdun" class="ville fete"><circle cx="113" cy="173" r="10"/><text x="98" y="181" text-anchor="end">Verdun</text></a>
           <g class="ville fete"><circle cx="167" cy="156" r="10"/><text x="183" y="163">Étain</text></g>
           <a href="#v-madine" class="ville"><circle cx="190" cy="248" r="7"/><text x="190" y="233" text-anchor="middle">Madine</text></a>
@@ -297,6 +301,16 @@
             <li>La voile et le pédalo</li>
             <li>La butte de Montsec et sa vue</li>
             <li>Le village perché d'Hattonchâtel</li>
+          </ul>
+        </li>
+        <li id="v-maginot">
+          <h3>La ligne Maginot</h3><span class="temps">de 50 min à 1 h 15</span>
+          <img src="images/lieu-maginot.svg" alt="L'entrée d'un ouvrage de la ligne Maginot" width="320" height="200" loading="lazy">
+          <p>Des forts enterrés des années 1930. Prenez un pull, il y fait frais même en août.</p>
+          <ul>
+            <li>Le <a href="https://fort-de-fermont.fr/horaires-et-tarifs/" target="_blank" rel="noopener">fort de Fermont</a> et son petit train, à 30&nbsp;m sous terre (50&nbsp;min)</li>
+            <li>L'<a href="https://www.ardennes.com/en/cultural-heritage/maginot-line-work-of-la-ferte/" target="_blank" rel="noopener">ouvrage de La Ferté</a>, en visite guidée (1&nbsp;h)</li>
+            <li>Le <a href="https://maginot-hackenberg.com/" target="_blank" rel="noopener">Hackenberg</a>, le plus grand de tous (1&nbsp;h&nbsp;15)</li>
           </ul>
         </li>
       </ol>
