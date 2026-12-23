@@ -111,6 +111,8 @@ a.bouton-nuit:hover { background: #2f4550; }
 .entete nav a:hover { text-decoration-color: var(--rouge); }
 .entete nav .menu-reponse { padding: .45rem 1.25rem; border: 2px solid var(--rouge); border-radius: 999px; background: var(--blanc); color: var(--nuit); font-weight: 700; text-decoration: none; transition: background-color .2s; }
 .entete nav .menu-reponse:hover { background: var(--or-pale); }
+.menu-liens { display: contents; }
+.menu-bouton { display: none; }
 
 /* Accueil */
 .hero {
@@ -474,10 +476,6 @@ footer :focus-visible { outline-color: var(--blanc); }
 
 @media (max-width: 940px) {
   .verrouille .acces { background: url('images/hero-mobile.svg?v=2') right bottom / 100% auto no-repeat var(--or); }
-  .entete nav { gap: 0 1.5rem; }
-  /* Retour à la ligne forcé : le bouton est toujours seul sur la sienne */
-  .entete nav::after { content: ''; order: 1; flex-basis: 100%; }
-  .entete nav .menu-reponse { order: 2; margin-top: .35rem; }
   .hero { display: flex; flex-direction: column-reverse; align-items: stretch; min-height: 0; }
   .hero-dessin { position: static; display: block; width: 100%; min-width: 0; aspect-ratio: auto; height: auto; margin-top: -1.5rem; }
   .hero-texte { padding: 2.5rem var(--marge) 0; }
@@ -491,6 +489,31 @@ footer :focus-visible { outline-color: var(--blanc); }
   .ville text { font-size: 20px; }
   .visites > li { padding-inline: 0; }
   .gouter-grille img { max-width: 20rem; }
+}
+/* Menu dépliant, dès que les liens ne tiennent plus sur une ligne */
+@media (max-width: 940px) {
+  .entete { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; padding-block: 1rem; text-align: left; }
+  .monogramme { justify-self: start; }
+  .menu-bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--nuit);
+    font: 700 1rem var(--texte);
+    cursor: pointer;
+  }
+  .menu-bouton path { fill: none; stroke: var(--rouge); stroke-width: 2.5; stroke-linecap: round; }
+  .entete nav { display: block; grid-column: 1 / -1; margin-top: .75rem; }
+  .menu-liens { display: none; margin-bottom: 1rem; border-top: 1px solid var(--or); }
+  .menu-bouton[aria-expanded="true"] + nav .menu-liens { display: block; }
+  .entete .menu-liens a { padding: .7rem 0; border-bottom: 1px solid var(--or); font-size: 1.125rem; }
+  .entete .menu-liens a:not(.pour-soiree) { display: block; }
+  [data-acces="soiree"] .entete .menu-liens .pour-soiree { display: block; }
+  .entete nav .menu-reponse { display: block; max-width: 26rem; margin: 0 auto; text-align: center; }
 }
 /* Téléphone : nom, durée, image, puis texte et liste, les uns sous les autres */
 @media (max-width: 640px) {

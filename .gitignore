@@ -29,4 +29,5 @@ dist-ssr
 *.csv
 *.ods
 
+google-sheets
 google-sheets/script-reponses.js

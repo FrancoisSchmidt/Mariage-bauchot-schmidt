@@ -10,6 +10,25 @@ if (REGLAGES.imageMonogramme) {
   });
 }
 
+// Menu dépliant sur petit écran : il se referme quand on choisit une rubrique ou avec Échap
+const boutonMenu = document.querySelector('.menu-bouton');
+const ouvrirMenu = (ouvert) => {
+  boutonMenu.setAttribute('aria-expanded', String(ouvert));
+  boutonMenu.querySelector('span').textContent = ouvert ? 'Fermer' : 'Menu';
+  boutonMenu.querySelector('path').setAttribute('d', ouvert ? 'M3,1l14,14M17,1l-14,14' : 'M1,2h18M1,8h18M1,14h18');
+};
+const menuOuvert = () => boutonMenu.getAttribute('aria-expanded') === 'true';
+boutonMenu.addEventListener('click', () => ouvrirMenu(!menuOuvert()));
+document.querySelector('.entete nav').addEventListener('click', (e) => {
+  if (e.target.closest('a')) ouvrirMenu(false);
+});
+document.querySelector('.entete').addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menuOuvert()) {
+    ouvrirMenu(false);
+    boutonMenu.focus();
+  }
+});
+
 const creer = (balise, texte, classe) => {
   const element = document.createElement(balise);
   if (texte) element.textContent = texte;
