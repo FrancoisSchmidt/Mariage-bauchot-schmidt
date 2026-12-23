@@ -74,6 +74,7 @@ a.bouton-nuit:hover { background: #2f4550; }
   background: url('images/hero.svg') right bottom / auto 100% no-repeat var(--or);
 }
 .acces form { width: 100%; max-width: 27rem; padding: 2.25rem clamp(1.5rem, 6vw, 2.75rem) 2.5rem; background: var(--blanc); text-align: center; }
+.acces-logo { display: block; width: 11rem; height: auto; margin: 0 auto; }
 .acces h2 { margin: 1rem 0 .75rem; font-size: 2.25rem; }
 .acces label { display: block; margin: 1.75rem 0 .4rem; font-weight: 700; text-align: left; }
 .acces input {
@@ -99,7 +100,7 @@ a.bouton-nuit:hover { background: #2f4550; }
   text-decoration: none;
 }
 .monogramme i { color: var(--rouge); font-size: .75em; }
-.monogramme img { display: block; height: clamp(6rem, 12vw, 9rem); width: auto; }
+.monogramme img { display: block; width: 7.5rem; height: auto; }
 .entete nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem 2rem; margin-top: .75rem; }
 .entete nav a {
   padding: .4rem 0;
@@ -119,7 +120,7 @@ a.bouton-nuit:hover { background: #2f4550; }
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: min(46rem, calc(100svh - 11rem));
+  min-height: min(46rem, calc(100svh - 13rem));
   overflow: hidden;
   background: var(--or);
 }
@@ -129,7 +130,7 @@ a.bouton-nuit:hover { background: #2f4550; }
   bottom: 0;
   width: auto;
   /* 58 % de la page, ou le dessin entier (9/8) si l'accueil est plus haut que large */
-  max-width: max(58%, 1.125 * min(46rem, 100svh - 11rem));
+  max-width: max(58%, 1.125 * min(46rem, 100svh - 13rem));
   height: 100%;
   /* Dessin de 900 × 800, coupé en haut de 55 au plus : l'alérion du haut reste visible */
   aspect-ratio: 900 / 745;
@@ -441,6 +442,7 @@ dt { font-family: var(--titre); font-size: 1.4375rem; color: var(--rouge); line-
 
 footer { padding: 3.5rem var(--marge); background: var(--nuit); color: var(--blanc); text-align: center; }
 footer .monogramme { font-size: 3.5rem; }
+footer .monogramme img { width: 9rem; }
 footer .monogramme i { color: var(--or); }
 footer p { margin-top: .5rem; }
 footer button {

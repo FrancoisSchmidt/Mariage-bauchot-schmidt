@@ -25,7 +25,7 @@ const REGLAGES = {
   // Image du monogramme : déposez-la dans le dossier "images",
   // puis indiquez son nom. Exemple : "images/monogramme.png"
   // Tant que c'est vide, le site affiche « F & P ».
-  imageMonogramme: "",
+  imageMonogramme: "images/logo.svg",
 
   // Date et heure visées par le compte à rebours.
   dateMariage: "2027-08-21T14:30:00+02:00",
