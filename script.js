@@ -311,6 +311,51 @@ document.querySelectorAll('[data-recommencer]').forEach((bouton) => {
   });
 });
 
+// Logements : la liste, et un repère numéroté par logement sur le plan
+const creerSvg = (balise, attributs, texte) => {
+  const element = document.createElementNS('http://www.w3.org/2000/svg', balise);
+  Object.entries(attributs).forEach(([nom, valeur]) => element.setAttribute(nom, valeur));
+  if (texte) element.textContent = texte;
+  return element;
+};
+
+REGLAGES.logements.forEach(({ nom, type, minutes, adresse, telephone, site, position }, i) => {
+  const numero = i + 1;
+  const bloc = creer('li');
+  bloc.id = `logement-${numero}`;
+  const texte = creer('div');
+  const appel = creer('a', telephone, 'lien');
+  appel.href = `tel:${telephone.replace(/\s/g, '')}`;
+  const liens = creer('div', '', 'liens');
+  liens.append(appel, creerLien('Voir le site', site, 'lien'));
+  texte.append(
+    creer('h3', nom),
+    creer('p', `${minutes} min à pied`, 'temps'),
+    creer('p', type),
+    creer('p', adresse),
+    liens,
+  );
+  const pastille = creer('span', String(numero), 'pastille');
+  pastille.setAttribute('aria-hidden', 'true');
+  bloc.append(pastille, texte);
+  document.getElementById('logements').append(bloc);
+
+  // Le plan commence en haut à gauche à 49.1656, 5.3780, et compte 1 unité par mètre
+  const x = Math.round((position[1] - 5.378) * 72790);
+  const y = Math.round((49.1656 - position[0]) * 111200);
+  const repere = creerSvg('a', {
+    href: `#${bloc.id}`,
+    class: 'repere',
+    transform: `translate(${x} ${y})`,
+    'aria-label': `${nom}, ${minutes} minutes à pied`,
+  });
+  repere.append(
+    creerSvg('circle', { r: 23 }),
+    creerSvg('text', { y: 10, 'text-anchor': 'middle' }, String(numero)),
+  );
+  document.getElementById('logements-reperes').append(repere);
+});
+
 // Compte à rebours
 const cible = new Date(REGLAGES.dateMariage).getTime();
 const compteur = document.getElementById('compteur');

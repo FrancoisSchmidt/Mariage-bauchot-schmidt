@@ -91,6 +91,85 @@ const REGLAGES = {
     },
   ],
 
+  // Les logements, dans l'ordre de la liste et des numéros sur le plan.
+  // « minutes » : temps de marche jusqu'au Centre mondial de la Paix.
+  // « position » : latitude, longitude (clic droit sur Google Maps pour les copier).
+  // Informations relevées en décembre 2026 : à revérifier en 2027.
+  logements: [
+    {
+      nom: "Gîte Cathédrale",
+      type: "Appartement pour 2 personnes",
+      minutes: 4,
+      adresse: "11 place Monseigneur Ginisty",
+      telephone: "06 42 39 50 46",
+      site: "https://www.gites-de-france.com/fr/grand-est/meuse/gite-cathedrale-h55g029717",
+      position: [49.160067, 5.383063],
+    },
+    {
+      nom: "Chez Thomas et John",
+      type: "Plusieurs appartements de 2 à 4 personnes",
+      minutes: 4,
+      adresse: "10 rue des Gros Degrés et 25 rue Châtel",
+      telephone: "07 82 50 80 51",
+      site: "https://www.gitethomasetjohn.fr",
+      position: [49.159651, 5.383408],
+    },
+    {
+      nom: "Gîte La Magdeleine",
+      type: "Maison à deux niveaux, pour une famille ou des amis",
+      minutes: 5,
+      adresse: "Impasse de la Magdeleine",
+      telephone: "07 69 73 65 03",
+      site: "https://en.tourisme-verdun.com/sejour/post/la-magdeleine-holiday-cottage",
+      position: [49.16092, 5.382836],
+    },
+    {
+      nom: "Hôtel de Montaulbain",
+      type: "Hôtel 3 étoiles, 10 chambres",
+      minutes: 6,
+      adresse: "4 rue de la Vieille Prison",
+      telephone: "06 13 56 47 08",
+      site: "https://hoteldemontaulbain.fr",
+      position: [49.159931, 5.383973],
+    },
+    {
+      nom: "La Cloche d'Or",
+      type: "Hôtel 2 étoiles, 12 chambres. Réception jusqu'à 22h",
+      minutes: 10,
+      adresse: "10 place Saint-Paul",
+      telephone: "09 74 56 97 72",
+      site: "https://www.laclochedor.fr",
+      position: [49.163127, 5.384559],
+    },
+    {
+      nom: "Hôtel Saint-Paul",
+      type: "Hôtel 2 étoiles, 24 chambres. Arrivée tardive possible",
+      minutes: 11,
+      adresse: "12 rue du Général Sarrail",
+      telephone: "03 29 86 02 16",
+      site: "https://saint-paul.amenitiz.io",
+      position: [49.163539, 5.384888],
+    },
+    {
+      nom: "Les Jardins du Mess",
+      type: "Hôtel 4 étoiles, 40 chambres. Accueil 24h/24",
+      minutes: 11,
+      adresse: "22 quai de la République",
+      telephone: "03 29 80 14 18",
+      site: "https://www.lesjardinsdumess.fr",
+      position: [49.160982, 5.387405],
+    },
+    {
+      nom: "Auberge de jeunesse",
+      type: "74 lits, chambres de 1 à 4. Accueil jusqu'à 21h",
+      minutes: 13,
+      adresse: "9 avenue Garibaldi",
+      telephone: "03 72 65 00 79",
+      site: "https://www.hifrance.org/auberges-de-jeunesse/verdun/",
+      position: [49.16457, 5.382976],
+    },
+  ],
+
   // La foire aux questions. Une question dont la réponse est vide ("")
   // n'apparaît pas sur le site : complétez-la pour l'afficher.
   questions: [

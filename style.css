@@ -263,6 +263,61 @@ html:not([data-acces='soiree']) .pour-soiree { display: none; }
 /* Sans césure : certains téléphones coupent mal les lignes dans un bloc qui se déplie */
 .questions p { padding-bottom: 1.5rem; -webkit-hyphens: manual; hyphens: manual; }
 
+/* Se loger */
+.loger { background: var(--olive-fonce); color: var(--blanc); }
+.loger :focus-visible { outline-color: var(--blanc); }
+.loger .carte { color: var(--nuit); }
+.loger .carte :focus-visible { outline-color: var(--nuit); }
+.loger .temps { color: #ffdf9f; }
+.loger .lien:hover { text-decoration-color: var(--blanc); }
+.loger-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: 3.5rem;
+}
+.loger .carte svg { max-height: calc(100vh - 6rem); }
+.eau { fill: var(--brume); }
+.canal { fill: none; stroke: var(--brume); stroke-width: 9; }
+.rue { fill: none; stroke: var(--blanc); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.rue-large { stroke-width: 13; }
+.monument { fill: var(--olive); }
+.plan-noms text, .plan-fete text {
+  fill: var(--nuit);
+  font: 500 25px var(--texte);
+  paint-order: stroke;
+  stroke: var(--or-pale);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+.plan-noms .plan-eau { fill: var(--blanc); stroke: none; }
+.echelle { fill: none; stroke: var(--nuit); stroke-width: 3; }
+.plan-fete circle { fill: var(--rouge); stroke: var(--blanc); stroke-width: 4; }
+.plan-fete .plan-fete-centre { fill: var(--blanc); stroke: none; }
+.plan-fete text { fill: var(--rouge); font-size: 30px; font-weight: 700; }
+.repere circle { fill: var(--nuit); stroke: var(--blanc); stroke-width: 3; }
+.repere text { fill: var(--blanc); font: 700 28px var(--texte); }
+.repere:hover circle { fill: var(--rouge); }
+.plan-source { padding: .4rem .75rem .6rem; font-size: .875rem; }
+.logements > li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 1rem; padding: 1.25rem 0; border-top: 3px solid var(--or); scroll-margin-top: 1rem; transition: background-color .4s; }
+.logements > li:first-child { padding-top: 1.1rem; }
+.logements > li:target { background: rgb(255 255 255 / .12); }
+.logements p { text-align: left; }
+.logements .liens { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+.pastille {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--nuit);
+  box-shadow: 0 0 0 2px var(--blanc);
+  color: var(--blanc);
+  font-weight: 700;
+}
+main .loger-plus { margin-top: 2.5rem; text-align: left; }
+
 /* Visiter la Lorraine */
 .lorraine-grille {
   display: grid;
@@ -431,7 +486,7 @@ footer :focus-visible { outline-color: var(--blanc); }
   .hero-texte { padding: 2.5rem var(--marge) 0; }
   h1 { font-size: clamp(3.25rem, 17vw, 6rem); }
   .compteur { flex-wrap: wrap; margin-bottom: 3rem; justify-content: space-between; max-width: 26rem; }
-  .lieux-grille, .programme, .restaurants, .venir-grille, .lorraine-grille, .gouter-grille { grid-template-columns: minmax(0, 1fr); }
+  .lieux-grille, .programme, .restaurants, .venir-grille, .loger-grille, .lorraine-grille, .gouter-grille { grid-template-columns: minmax(0, 1fr); }
   .trajet { display: flex; align-items: center; gap: 1.25rem; text-align: left; }
   .trajet .trajet-large { display: none; }
   .trajet .trajet-mobile { display: block; flex: none; width: 3.5rem; margin: 0; }
