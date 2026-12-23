@@ -203,7 +203,8 @@ html:not([data-acces='soiree']) .pour-soiree { display: none; }
 .restaurants .liens { display: flex; flex-wrap: wrap; gap: 0 2rem; }
 
 /* Comment venir */
-.venir { background: var(--or-pale); }
+/* Fonds alternés : dîner crème, venir blanc, loger crème, Lorraine blanc */
+.diner { background: var(--or-pale); }
 .venir-grille {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -264,12 +265,7 @@ html:not([data-acces='soiree']) .pour-soiree { display: none; }
 .questions p { padding-bottom: 1.5rem; -webkit-hyphens: manual; hyphens: manual; }
 
 /* Se loger */
-.loger { background: var(--olive-fonce); color: var(--blanc); }
-.loger :focus-visible { outline-color: var(--blanc); }
-.loger .carte { color: var(--nuit); }
-.loger .carte :focus-visible { outline-color: var(--nuit); }
-.loger .temps { color: #ffdf9f; }
-.loger .lien:hover { text-decoration-color: var(--blanc); }
+.loger { --fond-plan: #f5dbab; background: var(--or-pale); }
 .loger-grille {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -277,6 +273,7 @@ html:not([data-acces='soiree']) .pour-soiree { display: none; }
   align-items: start;
   margin-top: 3.5rem;
 }
+.loger .carte { background: var(--fond-plan); }
 .loger .carte svg { max-height: calc(100vh - 6rem); }
 .eau { fill: var(--brume); }
 .canal { fill: none; stroke: var(--brume); stroke-width: 9; }
@@ -287,7 +284,7 @@ html:not([data-acces='soiree']) .pour-soiree { display: none; }
   fill: var(--nuit);
   font: 500 25px var(--texte);
   paint-order: stroke;
-  stroke: var(--or-pale);
+  stroke: var(--fond-plan);
   stroke-width: 7px;
   stroke-linejoin: round;
 }
@@ -302,7 +299,7 @@ html:not([data-acces='soiree']) .pour-soiree { display: none; }
 .plan-source { padding: .4rem .75rem .6rem; font-size: .875rem; }
 .logements > li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 1rem; padding: 1.25rem 0; border-top: 3px solid var(--or); scroll-margin-top: 1rem; transition: background-color .4s; }
 .logements > li:first-child { padding-top: 1.1rem; }
-.logements > li:target { background: rgb(255 255 255 / .12); }
+.logements > li:target { background: var(--blanc); }
 .logements p { text-align: left; }
 .logements .liens { display: flex; flex-wrap: wrap; gap: 0 2rem; }
 .pastille {

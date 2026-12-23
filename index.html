@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Playfair:ital,opsz,wght@0,5..1200,400;1,5..1200,400&display=swap">
   <!-- Augmentez les numéros ?v= à chaque modification d'un de ces fichiers :
        les téléphones chargent alors la nouvelle version au lieu de celle gardée en mémoire -->
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
   <script src="acces.js?v=3"></script>
 </head>
 <body>
@@ -107,11 +107,13 @@
   </section>
 
   <!-- Visible seulement par les invités de la soirée -->
-  <section class="diner cadre pour-soiree" id="diner">
-    <h2>Où dîner à Verdun</h2>
-    <p class="chapo">Entre le vin d'honneur et la soirée, voici quelques adresses en ville. Certaines cuisines ferment tôt et un samedi d'août est vite complet&nbsp;: réservez à l'avance, et confirmez les horaires par téléphone.</p>
-    <!-- Rempli à partir de reglages.js -->
-    <ul class="restaurants" id="restaurants"></ul>
+  <section class="diner pour-soiree" id="diner">
+    <div class="cadre">
+      <h2>Où dîner à Verdun</h2>
+      <p class="chapo">Entre le vin d'honneur et la soirée, voici quelques adresses en ville. Certaines cuisines ferment tôt et un samedi d'août est vite complet&nbsp;: réservez à l'avance, et confirmez les horaires par téléphone.</p>
+      <!-- Rempli à partir de reglages.js -->
+      <ul class="restaurants" id="restaurants"></ul>
+    </div>
   </section>
 
   <section class="venir" id="venir">
