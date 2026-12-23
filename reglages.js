@@ -39,10 +39,10 @@ const REGLAGES = {
     {
       ville: "Étain",
       etapes: [
-        { heure: "14h00", titre: "Accueil des invités", detail: "Le temps de se retrouver." },
-        { heure: "14h30", titre: "Cérémonie civile", detail: "Le moment où nous nous dirons oui devant l'État." },
-        { heure: "15h15", titre: "Cérémonie religieuse", detail: "Le moment où nous nous dirons oui devant Dieu." },
-        { heure: "16h30", titre: "Photos, puis route vers Verdun", detail: "Une vingtaine de kilomètres." },
+        { heure: "14h00", titre: "Accueil des invités", detail: "Le temps de se retrouver avant la cérémonie." },
+        { heure: "14h30", titre: "Cérémonie civile", detail: "RDV à la mairie d'Etain." },
+        { heure: "15h15", titre: "Cérémonie religieuse", detail: "RDV à l'église située juste à côté de la mairie." },
+        { heure: "16h30", titre: "Photos, puis route vers Verdun", detail: "Une vingtaine de kilomètres à faire en voiture." },
       ],
     },
     {
@@ -51,7 +51,7 @@ const REGLAGES = {
         { heure: "17h30", titre: "Vin d'honneur", detail: "Dans les jardins du centre mondial de la Paix." },
         { heure: "20h00", titre: "Dîner", detail: "Repas faits à partir de produits locaux de Meuse.", pour: "complet" },
         { heure: "20h00", titre: "Pause dîner", detail: "Le temps de goûter une bonne table de Verdun.", pour: "soiree" },
-        { heure: "22h30", titre: "Dessert et ouverture du bal", detail: "Miam.", pour: "complet" },
+        { heure: "22h30", titre: "Ouverture du bal", detail: "Pour mettre le feu au dancefloor.", pour: "complet" },
         { heure: "22h30", titre: "Retour à la fête et ouverture du bal", detail: "On vous attend au Centre mondial de la Paix.", pour: "soiree" },
         { heure: "00h30", titre: "Soirée dansante", detail: "Jusqu'au bout de la nuit." },
       ],
@@ -202,10 +202,6 @@ const REGLAGES = {
       reponse: "Le plus simple est de covoiturer avec d'autres invités. Dites-le-nous à l'avance, nous essaierons de vous mettre en contact.",
     },
     {
-      question: "Où et quand faut-il arriver ?",
-      reponse: "Cf. le site",
-    },
-    {
       question: "Où dormir ?",
       reponse: "Verdun est le plus pratique, puisque la soirée s'y termine. Réservez assez tôt : le mois d'août attire du monde dans la région.",
     },
@@ -217,13 +213,21 @@ const REGLAGES = {
       question: "Quel temps fait-il fin août en Meuse ?",
       reponse: "Il fait souvent beau en journée, mais les soirées peuvent être fraîches. Prenez une veste ou un châle, et un parapluie au cas où.",
     },
-
-    // À compléter par vos soins, puis à publier
-    { question: "Les enfants sont-ils les bienvenus ?", reponse: "" },
-    { question: "Puis-je venir accompagné ?", reponse: "" },
-    { question: "Y a-t-il une tenue conseillée ?", reponse: "" },
-    { question: "Avez-vous une liste de mariage ?", reponse: "" },
-    { question: "Jusqu'à quand peut-on répondre ?", reponse: "" },
-    { question: "Peut-on prendre des photos pendant la cérémonie ?", reponse: "" },
+    {
+      question: "Puis-je venir accompagné ?",
+      reponse: "Quand vous renseignez votre nom dans le formulaire, toutes les personnes de votre foyer sont affichées. Si votre +1 n'y figure pas, c'est que nous ne le connaissons pas et qu'il n'est pas invité."
+    },
+    {
+      question: "Avez-vous une liste de mariage ?",
+      reponse: "Non, mais nous mettrons sur place à disposition une urne pour participer au financement de notre lune de miel."
+    },
+    {
+      question: "Peut-on prendre des photos pendant la cérémonie ?",
+      reponse: "Une photographe sera présente pour immortaliser les moments au cours de la journée, vous pouvez malgré tout prendre des photos si vous ne la gênez pas dans son travail."
+    },
+    {
+      question: "Je suis militaire, dois-je venir en uniforme ?",
+      reponse: "J'hésite encore, je réponds ASAP."
+    },
   ],
 };
