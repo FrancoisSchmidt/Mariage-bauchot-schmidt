@@ -22,11 +22,6 @@ const REGLAGES = {
   // Plus bas, une ligne avec  pour: "complet"  ou  pour: "soiree"  ne s'affiche
   // que dans cette version. Sans  pour , elle s'affiche dans les deux.
 
-  // Image du monogramme : déposez-la dans le dossier "images",
-  // puis indiquez son nom. Exemple : "images/monogramme.png"
-  // Tant que c'est vide, le site affiche « F & P ».
-  imageMonogramme: "images/logo.svg?v=3",
-
   // Date et heure visées par le compte à rebours.
   dateMariage: "2027-08-21T14:30:00+02:00",
 

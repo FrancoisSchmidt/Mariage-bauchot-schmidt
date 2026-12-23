@@ -1,15 +1,5 @@
 /* Fonctionnement du site. Les textes à modifier sont dans reglages.js */
 
-// Monogramme : l'image remplace les lettres si elle est renseignée et se charge bien
-if (REGLAGES.imageMonogramme) {
-  document.querySelectorAll('[data-monogramme]').forEach((zone) => {
-    const image = new Image();
-    image.alt = 'François et Perrine';
-    image.onload = () => zone.replaceChildren(image);
-    image.src = REGLAGES.imageMonogramme;
-  });
-}
-
 // Menu dépliant sur petit écran : il se referme quand on choisit une rubrique ou avec Échap
 const boutonMenu = document.querySelector('.menu-bouton');
 const ouvrirMenu = (ouvert) => {

@@ -92,14 +92,7 @@ a.bouton-nuit:hover { background: #2f4550; }
 
 /* En-tête */
 .entete { padding: 1.5rem var(--marge) 1.1rem; text-align: center; }
-.monogramme {
-  display: inline-flex;
-  align-items: baseline;
-  gap: .06em;
-  font: 400 clamp(4rem, 8vw, 5.75rem)/1 var(--titre);
-  text-decoration: none;
-}
-.monogramme i { color: var(--rouge); font-size: .75em; }
+.monogramme { display: inline-flex; }
 .monogramme img { display: block; width: 10rem; height: auto; }
 .entete nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem 2rem; margin-top: .75rem; }
 .entete nav a {
@@ -441,9 +434,6 @@ dt { font-family: var(--titre); font-size: 1.4375rem; color: var(--rouge); line-
 #reponse-merci .bouton { margin-top: 1.75rem; }
 
 footer { padding: 3.5rem var(--marge); background: var(--nuit); color: var(--blanc); text-align: center; }
-footer .monogramme { font-size: 3.5rem; }
-footer .monogramme img { width: 10rem; }
-footer .monogramme i { color: var(--or); }
 footer p { margin-top: .5rem; }
 footer button {
   margin-top: 1rem;
