@@ -108,7 +108,7 @@ const zonePersonnes = document.getElementById('personnes');
 let foyer = [];
 
 const NON_TROUVE =
-  "Nous n'avons pas trouvé ce nom dans la liste des invités. Vérifiez l'orthographe, avec le prénom et le nom. Si cela ne marche toujours pas, contactez-nous directement.";
+  "Nous n'avons pas trouvé ce nom dans la liste des invités. Vérifiez l'orthographe, avec le prénom et le nom. Si cela ne marche toujours pas, contactez-nous directement (bauchot-schmidt@outlook.com).";
 
 // Date limite : le formulaire reste ouvert jusqu'à la fin de ce jour, heure de Paris
 const dateLimite =
