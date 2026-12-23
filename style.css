@@ -128,10 +128,11 @@ a.bouton-nuit:hover { background: #2f4550; }
   right: 0;
   bottom: 0;
   width: auto;
-  min-width: 58%;
-  max-width: none;
+  /* 58 % de la page, ou le dessin entier (9/8) si l'accueil est plus haut que large */
+  max-width: max(58%, 1.125 * min(46rem, 100svh - 11rem));
   height: 100%;
-  aspect-ratio: 9 / 8;
+  /* Dessin de 900 × 800, coupé en haut de 55 au plus : l'alérion du haut reste visible */
+  aspect-ratio: 900 / 745;
   object-fit: cover;
   object-position: right bottom;
 }
@@ -477,7 +478,7 @@ footer :focus-visible { outline-color: var(--blanc); }
 @media (max-width: 940px) {
   .verrouille .acces { background: url('images/hero-mobile.svg?v=2') right bottom / 100% auto no-repeat var(--or); }
   .hero { display: flex; flex-direction: column-reverse; align-items: stretch; min-height: 0; }
-  .hero-dessin { position: static; display: block; width: 100%; min-width: 0; aspect-ratio: auto; height: auto; margin-top: -1.5rem; }
+  .hero-dessin { position: static; display: block; width: 100%; max-width: none; aspect-ratio: auto; height: auto; margin-top: -1.5rem; }
   .hero-texte { padding: 2.5rem var(--marge) 0; }
   h1 { font-size: clamp(3.25rem, 17vw, 6rem); }
   .compteur { flex-wrap: wrap; margin-bottom: 3rem; justify-content: space-between; max-width: 26rem; }
