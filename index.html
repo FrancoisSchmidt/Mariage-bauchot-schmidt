@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Playfair:ital,opsz,wght@0,5..1200,400;1,5..1200,400&display=swap">
   <!-- Augmentez les numéros ?v= à chaque modification d'un de ces fichiers :
        les téléphones chargent alors la nouvelle version au lieu de celle gardée en mémoire -->
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <script src="acces.js?v=3"></script>
 </head>
 <body>
@@ -296,14 +296,18 @@
       </form>
       <!-- Étape 2 : les personnes du foyer sont ajoutées par script.js -->
       <form id="reponse" class="reponse" tabindex="-1" hidden>
-        <p id="deja-repondu" class="aide" hidden>Nous avons déjà reçu une réponse pour votre foyer. Celle-ci la remplacera.</p>
+        <p id="deja-repondu" class="aide" hidden>Nous avons déjà reçu une réponse pour votre foyer. La nouvelle la remplacera.</p>
         <div id="personnes"></div>
         <!-- Affiché dès qu'une personne du foyer vient -->
         <fieldset id="hebergement" class="champ" aria-describedby="hebergement-detail" hidden disabled>
           <legend>Hébergement en dortoir</legend>
-          <p id="hebergement-detail">Le Centre mondial de la Paix propose un hébergement sous la forme de dortoirs pour la nuit de samedi à dimanche. Seriez-vous intéressés&nbsp;?</p>
+          <div id="hebergement-detail">
+            <p>Le Centre mondial de la Paix propose un hébergement sous la forme de dortoirs pour la nuit de samedi à dimanche&nbsp;: 56&nbsp;lits répartis en 16&nbsp;chambres, sanitaires en commun.</p>
+            <p>Nous ne pouvons réserver que la totalité des chambres. Nous le ferons donc seulement si vous êtes assez nombreux à être intéressés. Dans ce cas, nous vous demanderons une petite participation financière. Sinon, chacun devra se loger par ses propres moyens. Nous vous tiendrons au courant.</p>
+            <p>Seriez-vous intéressés&nbsp;?</p>
+          </div>
           <label class="choix"><input type="radio" name="hebergement" value="oui" required> Oui, nous sommes intéressés</label>
-          <label class="choix"><input type="radio" name="hebergement" value="non"> Non merci</label>
+          <label class="choix"><input type="radio" name="hebergement" value="non"> Non merci, je me loge par mes propres moyens</label>
         </fieldset>
         <div class="champ">
           <label for="r-contact">Votre e-mail ou téléphone</label>
@@ -336,6 +340,6 @@
 <a class="remonter" id="remonter" href="#haut" aria-label="Remonter en haut de la page" title="Remonter"><img src="images/alerion.svg" alt=""></a>
 
 <script src="reglages.js?v=8"></script>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=10"></script>
 </body>
 </html>

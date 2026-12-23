@@ -127,7 +127,7 @@ function afficherDisponibilite() {
     .replace(/^1 /, '1er ');
   const ligne = document.getElementById('rsvp-limite');
   ligne.textContent = closes
-    ? `Les réponses étaient attendues avant le ${jour}. Le formulaire est maintenant fermé : contactez-nous directement.`.replace(' :', '\u00a0:')
+    ? `Les réponses étaient attendues avant le ${jour}. Le formulaire est maintenant fermé : contactez-nous directement sur bauchot-schmidt@outlook.com.`.replace(' :', '\u00a0:')
     : `Merci de répondre avant le ${jour}.`;
   ligne.hidden = false;
 }
