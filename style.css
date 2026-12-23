@@ -499,6 +499,7 @@ footer :focus-visible { outline-color: var(--blanc); }
 @media (max-width: 940px) {
   .entete { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; padding-block: 1rem; text-align: left; }
   .monogramme { justify-self: start; }
+  .entete .monogramme img { width: 7.5rem; }
   .menu-bouton {
     display: inline-flex;
     align-items: center;
