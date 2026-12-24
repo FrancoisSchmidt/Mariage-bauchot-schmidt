@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Perrine%20%26%20Fran%C3%A7ois&display=block">
   <!-- Augmentez les numéros ?v= à chaque modification d'un de ces fichiers :
        les téléphones chargent alors la nouvelle version au lieu de celle gardée en mémoire -->
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <script src="acces.js?v=3"></script>
 </head>
 <body>
@@ -229,7 +229,15 @@
     <h2>Visiter la Lorraine</h2>
     <p class="chapo">Nous sommes <strong style="text-decoration: underline;">très attachés</strong> à notre région. Si vous pouvez rester quelques jours de plus, voici par où commencer. Les temps de route sont donnés au départ de Verdun, à titre indicatif.</p>    <div class="lorraine-grille">
       <div class="carte">
-        <svg viewBox="0 0 600 600" role="group" aria-label="Carte schématique de la Lorraine">
+        <svg viewBox="0 0 600 600" role="group" aria-label="Carte schématique de la Lorraine, avec les frontières belge, luxembourgeoise et allemande">
+          <!-- Pays voisins : frontières tirées d'OpenStreetMap, simplifiées, à la même échelle que les villes -->
+          <g class="voisins" aria-hidden="true">
+            <path class="voisins-fond" d="M-9 -81L-1 -80L8 -67L5 -65L7 -63L2 -53L-1 -54L5 -38L-0 -30L11 -27L19 -29L22 -32L30 -32L33 -26L45 -20L51 -20L56 -12L58 -4L62 -3L64 -6L66 -4L66 2L75 1L82 5L88 1L101 15L96 23L97 28L103 27L106 22L122 33L124 42L128 43L124 47L130 52L130 56L126 58L130 61L129 65L146 59L149 55L156 57L160 62L161 55L167 48L171 47L180 52L186 50L189 52L191 50L191 45L195 44L204 49L202 51L204 52L208 51L210 55L208 58L214 64L230 64L237 67L237 75L240 77L238 80L248 78L248 81L251 81L255 75L264 79L264 75L269 73L270 66L272 68L276 67L275 64L279 61L288 62L293 59L302 63L304 69L306 68L305 71L309 70L313 75L320 77L320 74L326 76L333 72L357 86L360 90L356 92L357 96L366 101L366 106L370 107L367 112L364 109L362 113L365 117L367 117L367 121L373 128L384 135L382 142L388 144L390 155L395 154L397 158L393 164L399 172L408 170L419 176L422 174L421 169L425 167L420 156L424 153L431 157L437 153L441 153L445 159L449 157L456 164L461 163L460 170L465 188L473 182L471 177L475 174L478 176L476 180L480 179L487 186L493 182L496 187L497 185L506 183L513 184L516 187L523 178L530 178L531 169L548 165L546 171L558 170L561 176L557 181L563 185L566 193L573 199L581 198L587 201L587 207L596 210L601 208L601 206L606 208L608 206L609 210L614 210V-20H-20ZM624 379L616 388L615 399L609 418L611 440L600 448L595 473L581 493L580 501L576 506L574 533L583 545L585 553L577 566L576 578L571 583L573 594L566 613L566 619H640V379Z"/>
+            <path class="frontiere" d="M-9 -81L-1 -80L8 -67L5 -65L7 -63L2 -53L-1 -54L5 -38L-0 -30L11 -27L19 -29L22 -32L30 -32L33 -26L45 -20L51 -20L56 -12L58 -4L62 -3L64 -6L66 -4L66 2L75 1L82 5L88 1L101 15L96 23L97 28L103 27L106 22L122 33L124 42L128 43L124 47L130 52L130 56L126 58L130 61L129 65L146 59L149 55L156 57L160 62L161 55L167 48L171 47L180 52L186 50L189 52L191 50L191 45L195 44L204 49L202 51L204 52L208 51L210 55L208 58L214 64L230 64L237 67L237 75L240 77L238 80L248 78L248 81L251 81L255 75L264 79L264 75L269 73L270 66L272 68L276 67L275 64L279 61L288 62L293 59L302 63L304 69L306 68L305 71L309 70L313 75L320 77L320 74L326 76L333 72L357 86L360 90L356 92L357 96L366 101L366 106L370 107L367 112L364 109L362 113L365 117L367 117L367 121L373 128L384 135L382 142L388 144L390 155L395 154L397 158L393 164L399 172L408 170L419 176L422 174L421 169L425 167L420 156L424 153L431 157L437 153L441 153L445 159L449 157L456 164L461 163L460 170L465 188L473 182L471 177L475 174L478 176L476 180L480 179L487 186L493 182L496 187L497 185L506 183L513 184L516 187L523 178L530 178L531 169L548 165L546 171L558 170L561 176L557 181L563 185L566 193L573 199L581 198L587 201L587 207L596 210L601 208L601 206L606 208L608 206L609 210L614 210M624 379L616 388L615 399L609 418L611 440L600 448L595 473L581 493L580 501L576 506L574 533L583 545L585 553L577 566L576 578L571 583L573 594L566 613L566 619M320 74L318 54L323 46L318 41L323 40L322 34L332 26L336 14L333 12L334 10L349 -4L347 -8M204 49L216 40L215 36L211 36L210 33L216 29L218 22L223 20L224 12L214 8L214 2L219 -3L214 -8"/>
+            <text x="148" y="26" text-anchor="middle">Belgique</text>
+            <text x="273" y="30" text-anchor="middle">Luxembourg</text>
+            <text x="490" y="90" text-anchor="middle">Allemagne</text>
+          </g>
           <g class="rivieres">
             <path d="M178 430C185 385 170 372 172 351C172 325 160 318 156 300C152 285 150 275 146 260C135 225 118 205 113 173C108 135 82 105 71 67C62 40 40 20 19 0"/>
             <path d="M422 581C400 560 385 548 367 539C345 520 345 505 338 488C325 440 290 415 262 385C240 355 215 345 220 328C240 320 262 312 270 301C262 280 252 268 254 254C265 230 275 210 280 186C284 155 278 130 278 109C290 95 305 90 319 83"/>
@@ -243,10 +251,10 @@
             <path d="M478 300l14-22 14 22M498 345l16-26 16 26M470 385l15-24 15 24M492 430l18-30 18 30M462 470l17-28 17 28M490 515l20-34 20 34M455 565l19-32 19 32"/>
           </g>
           <!-- Tracé simplifié de la ligne Maginot -->
-          <path class="maginot" d="M81 37L173 80L278 90L320 115L390 183L528 208"/>
-          <text class="maginot-nom" transform="translate(400 176) rotate(10)">Ligne Maginot</text>
+          <path class="maginot" d="M81 37L122 73L173 80L278 90L320 115L390 183L528 208"/>
+          <text class="maginot-nom" transform="translate(398 206) rotate(10)">Ligne Maginot</text>
           <path class="route" d="M113 173L167 156"/>
-          <a href="#v-maginot" class="ville"><circle cx="81" cy="37" r="7"/><text x="94" y="36">La Ferté</text></a>
+          <a href="#v-maginot" class="ville"><circle cx="81" cy="37" r="7"/><text x="6" y="66">La Ferté</text></a>
           <a href="#v-maginot" class="ville"><circle cx="173" cy="80" r="7"/><text x="180" y="70">Fermont</text></a>
           <a href="#v-maginot" class="ville"><circle cx="320" cy="115" r="7"/><text x="334" y="112">Hackenberg</text></a>
           <a href="#v-bataille" class="ville"><circle cx="121" cy="140" r="7"/><text x="109" y="144" text-anchor="end">Douaumont</text></a>
@@ -260,6 +268,7 @@
           <g class="ville"><circle cx="281" cy="322" r="7"/><text x="298" y="319">Nancy</text></g>
           <g class="ville"><circle cx="428" cy="521" r="7"/><text x="428" y="502" text-anchor="middle">Gérardmer</text></g>
         </svg>
+        <p class="plan-source">Frontières © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
       </div>
 
       <ol class="visites">
