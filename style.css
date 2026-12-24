@@ -330,6 +330,7 @@ main .loger-plus { margin-top: 2.5rem; text-align: left; }
 .voisins-fond { fill: #f5e0b6; }
 .frontiere { fill: none; stroke: #b98a45; stroke-width: 1.75; stroke-linejoin: round; }
 .voisins text { fill: #7a5a28; font: 500 15px var(--texte); letter-spacing: .08em; }
+.lorraine-contour { fill: #fffaf0; stroke: var(--rouge); stroke-width: 2.5; stroke-linejoin: round; }
 .rivieres { fill: none; stroke: var(--brume); stroke-width: 5; stroke-linecap: round; }
 .riviere-noms { fill: #56656f; font: 400 15px var(--texte); }
 .relief { fill: none; stroke: var(--olive); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
@@ -341,7 +342,7 @@ main .loger-plus { margin-top: 2.5rem; text-align: left; }
   fill: var(--nuit);
   font: 500 18px var(--texte);
   paint-order: stroke;
-  stroke: var(--or-pale);
+  stroke: #fffaf0;
   stroke-width: 5px;
   stroke-linejoin: round;
 }
