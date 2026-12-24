@@ -263,6 +263,9 @@ html:not([data-acces='soiree']) .pour-soiree { display: none; }
 
 /* Se loger */
 .loger { --fond-plan: #f5dbab; background: var(--or-pale); }
+.dortoir { margin-top: 2.5rem; padding: clamp(1.25rem, 3vw, 2rem); border-left: 6px solid var(--or); background: var(--blanc); }
+.dortoir h3 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); }
+.dortoir p { margin-top: .75rem; }
 .loger-grille {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
