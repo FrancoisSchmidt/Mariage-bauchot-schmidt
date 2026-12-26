@@ -538,9 +538,12 @@ footer :focus-visible { outline-color: var(--blanc); }
   .visites img { margin: .9rem 0 .75rem; }
 }
 @media (max-width: 520px) {
-  /* Le texte passe sous l'image quand il est plus long qu'elle */
-  .tenue-militaires { display: flow-root; }
-  .tenue-militaires img { float: left; width: 8.5rem; margin: .4rem 1.25rem .5rem 0; }
+  /* Titre, image sur toute la largeur, puis texte. Le fond de l'image est prolongé sur les côtés */
+  .tenue-militaires { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .tenue-militaires > div { display: contents; }
+  .tenue-militaires h3 { order: -1; }
+  .tenue-militaires img { height: 21rem; margin: 1rem 0 .5rem; object-fit: contain; background: #97a4ad; }
+  .tenue-militaires p { order: 1; text-align: justify; }
   .etape-ville li { grid-template-columns: 5.25rem minmax(0, 1fr); }
   .heure { font-size: 1.625rem; }
   dl { grid-template-columns: 1fr; }
