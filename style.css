@@ -173,6 +173,7 @@ h1 span { display: block; white-space: nowrap; }
 .deroule { background: var(--rouge); color: var(--blanc); }
 .deroule :focus-visible { outline-color: var(--blanc); }
 .programme { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem clamp(2.5rem, 7vw, 7rem); margin-top: 3.5rem; }
+.etape-ville:nth-child(3) { grid-column: 1 / -1; } /* le lendemain, sous les deux villes */
 .etape-ville h3 { padding-bottom: 1rem; border-bottom: 3px solid var(--or); font-size: 2.25rem; }
 .etape-ville li {
   display: grid;

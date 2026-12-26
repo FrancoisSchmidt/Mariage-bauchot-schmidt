@@ -51,6 +51,12 @@ const REGLAGES = {
         { heure: "00h30", titre: "Soirée dansante", detail: "Jusqu'au bout de la nuit." },
       ],
     },
+    {
+      ville: "Le lendemain, à Verdun",
+      etapes: [
+        { heure: "Matin", titre: "Brunch du dimanche", detail: "Au Centre mondial de la Paix, pour prolonger la fête avant de reprendre la route." },
+      ],
+    },
   ],
 
   // Les restaurants conseillés, affichés seulement dans la version « soiree ».

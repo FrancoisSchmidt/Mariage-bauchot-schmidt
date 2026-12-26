@@ -234,6 +234,12 @@ function creerPersonne(personne, i) {
     });
     details.append(diner, repas);
   }
+  details.append(
+    creerQuestion('Brunch du dimanche matin', `brunch-${i}`, {
+      oui: 'Reste pour le brunch',
+      non: 'Ne reste pas pour le brunch',
+    }),
+  );
   const actualiserBloc = () => {
     const choisi = (nom) => bloc.querySelector(`[name="${nom}-${i}"]:checked`)?.value;
     basculer(details, choisi('vient') === 'oui');
@@ -286,6 +292,7 @@ reponse.addEventListener('submit', (evenement) => {
         vient: champs.get(`vient-${i}`),
         diner: champs.get(`diner-${i}`),
         allergies: champs.get(`allergies-${i}`),
+        brunch: champs.get(`brunch-${i}`),
         nomPrecise: champs.get(`nom-${i}`),
       }));
       const resultat = await interroger({
