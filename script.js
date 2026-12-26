@@ -37,6 +37,11 @@ const creerLien = (texte, adresse, classe) => {
 // Espace insécable avant la ponctuation double, pour ne pas l'isoler en début de ligne
 const insecable = (texte) => texte.replace(/ ([?!:;])/g, '\u00a0$1');
 
+// Section « Tenue » et son lien dans le menu
+document.querySelectorAll('[data-tenue]').forEach((element) => {
+  element.hidden = !REGLAGES.afficherTenue;
+});
+
 // Contenus qui dépendent du mot de passe saisi (« complet » ou « soiree »)
 function afficherContenus() {
   const version = document.documentElement.dataset.acces || 'complet';
@@ -89,6 +94,7 @@ function afficherContenus() {
   document.getElementById('questions').replaceChildren(
     ...REGLAGES.questions
       .filter((element) => visible(element) && element.reponse.trim())
+      .filter(({ siTenueMasquee }) => !siTenueMasquee || !REGLAGES.afficherTenue)
       .map(({ question, reponse }) => {
         const bloc = creer('details');
         bloc.append(creer('summary', insecable(question)), creer('p', insecable(reponse)));

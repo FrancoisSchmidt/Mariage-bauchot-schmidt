@@ -202,6 +202,16 @@ html:not([data-acces='soiree']) .pour-soiree { display: none; }
 .restaurants .service { color: var(--rouge); font-weight: 700; }
 .restaurants .liens { display: flex; flex-wrap: wrap; gap: 0 2rem; }
 
+/* Tenue */
+[data-tenue][hidden] { display: none !important; }
+.tenue { background: var(--or-pale); }
+[data-acces='soiree'] .tenue { background: var(--blanc); } /* la section suivante est déjà crème */
+.tenue-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 3rem clamp(2.5rem, 7vw, 7rem); align-items: start; margin-top: 3rem; }
+.tenue-grille p { margin-top: .75rem; font-size: 1.1875rem; }
+.tenue-militaires { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.tenue-militaires p { text-align: left; }
+.tenue-militaires img { display: block; width: 100%; height: auto; }
+
 /* Comment venir */
 /* Fonds alternés : dîner crème, venir blanc, loger crème, Lorraine blanc */
 .diner { background: var(--or-pale); }
@@ -486,7 +496,7 @@ footer :focus-visible { outline-color: var(--blanc); }
   .hero-texte { padding: 2.5rem var(--marge) 0; }
   h1 { font-size: clamp(3.75rem, 21vw, 8rem); }
   .compteur { flex-wrap: wrap; margin-bottom: 3rem; justify-content: space-between; max-width: 26rem; }
-  .lieux-grille, .programme, .restaurants, .venir-grille, .loger-grille, .lorraine-grille, .gouter-grille { grid-template-columns: minmax(0, 1fr); }
+  .lieux-grille, .programme, .restaurants, .tenue-grille, .venir-grille, .loger-grille, .lorraine-grille, .gouter-grille { grid-template-columns: minmax(0, 1fr); }
   .trajet { display: flex; align-items: center; gap: 1.25rem; text-align: left; }
   .trajet .trajet-large { display: none; }
   .trajet .trajet-mobile { display: block; flex: none; width: 3.5rem; margin: 0; }
@@ -528,6 +538,9 @@ footer :focus-visible { outline-color: var(--blanc); }
   .visites img { margin: .9rem 0 .75rem; }
 }
 @media (max-width: 520px) {
+  /* Le texte passe sous l'image quand il est plus long qu'elle */
+  .tenue-militaires { display: flow-root; }
+  .tenue-militaires img { float: left; width: 8.5rem; margin: .4rem 1.25rem .5rem 0; }
   .etape-ville li { grid-template-columns: 5.25rem minmax(0, 1fr); }
   .heure { font-size: 1.625rem; }
   dl { grid-template-columns: 1fr; }

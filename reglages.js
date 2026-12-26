@@ -29,6 +29,10 @@ const REGLAGES = {
   // la mention « horaires provisoires » disparaît.
   horairesProvisoires: true,
 
+  // La section « Tenue » et son lien dans le menu : true pour les afficher, false pour les masquer.
+  // Son texte se trouve dans index.html (cherchez « Pour les militaires »).
+  afficherTenue: true,
+
   // Le déroulé. Ajoutez, retirez ou modifiez des lignes librement.
   deroule: [
     {
@@ -227,8 +231,10 @@ const REGLAGES = {
       reponse: "Une photographe sera présente pour immortaliser les moments au cours de la journée, vous pouvez malgré tout prendre des photos si vous ne la gênez pas dans son travail."
     },
     {
+      // N'apparaît que si la section « Tenue », qui donne la réponse, est masquée
       question: "Je suis militaire, dois-je venir en uniforme ?",
-      reponse: "J'hésite encore, je réponds ASAP."
+      reponse: "J'hésite encore, je réponds ASAP.",
+      siTenueMasquee: true,
     },
   ],
 };

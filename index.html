@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Perrine%20%26%20Fran%C3%A7ois&display=block">
   <!-- Augmentez les numéros ?v= à chaque modification d'un de ces fichiers :
        les téléphones chargent alors la nouvelle version au lieu de celle gardée en mémoire -->
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=34">
   <script src="acces.js?v=3"></script>
 </head>
 <body>
@@ -48,6 +48,7 @@
     <div class="menu-liens" id="menu-liens">
       <a href="#lieux">Les lieux</a>
       <a href="#deroule">Le déroulé</a>
+      <a href="#tenue" data-tenue hidden>Tenue</a>
       <a href="#diner" class="pour-soiree">Où dîner</a>
       <a href="#venir">Comment venir</a>
       <a href="#loger">Se loger</a>
@@ -112,6 +113,27 @@
       <p class="chapo" id="provisoire">Ces horaires sont provisoires. Nous les confirmerons à l'approche du jour J.</p>
       <!-- Rempli à partir de reglages.js -->
       <div class="programme" id="programme"></div>
+    </div>
+  </section>
+
+  <!-- Affichée ou non selon « afficherTenue » dans reglages.js -->
+  <section class="tenue" id="tenue" data-tenue hidden>
+    <div class="cadre">
+      <h2>Tenue</h2>
+      <div class="tenue-grille">
+        <div>
+          <h3>Pour tous</h3>
+          <p>Nous vous demandons de venir dans une tenue correcte, et de ne pas porter de blanc.</p>
+        </div>
+        <div class="tenue-militaires">
+          <img src="images/tenue-t131.svg" alt="Tenue T131&nbsp;: casquette blanche, veste croisée bleu marine à boutons dorés, chemise blanche, cravate noire, gants blancs, insignes, médaille et épée" width="500" height="806" loading="lazy">
+          <div>
+            <h3>Pour les militaires</h3>
+            <p>François sera en uniforme pour les deux cérémonies. Les militaires sont donc invités à se vêtir de la tenue&nbsp;T131 (tenue de cérémonie, gants blancs, insignes, médailles pendantes, épée).</p>
+            <p>Pour la soirée, François sera en tenue civile. Libre à vous de vous changer aussi ou de rester en uniforme.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -424,7 +446,7 @@
 
 <a class="remonter" id="remonter" href="#haut" aria-label="Remonter en haut de la page" title="Remonter"><img src="images/alerion.svg" alt=""></a>
 
-<script src="reglages.js?v=14"></script>
-<script src="script.js?v=14"></script>
+<script src="reglages.js?v=15"></script>
+<script src="script.js?v=15"></script>
 </body>
 </html>

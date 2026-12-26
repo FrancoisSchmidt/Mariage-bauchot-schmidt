@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 250 403" width="500" height="806">
+  <rect y="-12" width="250" height="403" fill="#97a4ad"/>
+  <!-- Casquette : insigne des IETA, trois galons -->
+  <path d="M84 20C84 3 103 -7 128 -7S172 3 172 20L160 31H96Z" fill="#fff"/>
+  <path d="M96 25C116 21 140 21 160 25V39H96Z" fill="#1b2a41"/>
+  <path d="M96 27.5C116 23.5 140 23.5 160 27.5M96 31.8C116 27.8 140 27.8 160 31.8M96 36.1C116 32.1 140 32.1 160 36.1" fill="none" stroke="#e8b13f" stroke-width="2.4"/>
+  <path d="M96 38C112 34 144 34 160 38C159 46 145 49 128 49S97 46 96 38Z" fill="#141d2b"/>
+  <g transform="translate(128 10.5)">
+    <circle r="12" fill="#1b2a41"/>
+    <g fill="#e8b13f"><ellipse rx="1.7" ry="0.8" transform="translate(3.2 6.9) rotate(3)"/><ellipse rx="1.7" ry="0.8" transform="translate(4.0 8.6) rotate(-53)"/><ellipse rx="1.7" ry="0.8" transform="translate(5.9 4.9) rotate(-22)"/><ellipse rx="1.7" ry="0.8" transform="translate(7.3 6.1) rotate(-78)"/><ellipse rx="1.7" ry="0.8" transform="translate(7.4 2.0) rotate(-47)"/><ellipse rx="1.7" ry="0.8" transform="translate(9.2 2.5) rotate(-103)"/><ellipse rx="1.7" ry="0.8" transform="translate(7.5 -1.3) rotate(-72)"/><ellipse rx="1.7" ry="0.8" transform="translate(9.4 -1.7) rotate(-128)"/><ellipse rx="1.7" ry="0.8" transform="translate(6.3 -4.4) rotate(-97)"/><ellipse rx="1.7" ry="0.8" transform="translate(7.8 -5.5) rotate(-153)"/><ellipse rx="1.7" ry="0.8" transform="translate(3.8 -6.6) rotate(-122)"/><ellipse rx="1.7" ry="0.8" transform="translate(4.8 -8.3) rotate(-178)"/><ellipse rx="1.7" ry="0.8" transform="translate(-3.2 6.9) rotate(-3)"/><ellipse rx="1.7" ry="0.8" transform="translate(-4.0 8.6) rotate(53)"/><ellipse rx="1.7" ry="0.8" transform="translate(-5.9 4.9) rotate(22)"/><ellipse rx="1.7" ry="0.8" transform="translate(-7.3 6.1) rotate(78)"/><ellipse rx="1.7" ry="0.8" transform="translate(-7.4 2.0) rotate(47)"/><ellipse rx="1.7" ry="0.8" transform="translate(-9.2 2.5) rotate(103)"/><ellipse rx="1.7" ry="0.8" transform="translate(-7.5 -1.3) rotate(72)"/><ellipse rx="1.7" ry="0.8" transform="translate(-9.4 -1.7) rotate(128)"/><ellipse rx="1.7" ry="0.8" transform="translate(-6.3 -4.4) rotate(97)"/><ellipse rx="1.7" ry="0.8" transform="translate(-7.8 -5.5) rotate(153)"/><ellipse rx="1.7" ry="0.8" transform="translate(-3.8 -6.6) rotate(122)"/><ellipse rx="1.7" ry="0.8" transform="translate(-4.8 -8.3) rotate(178)"/></g>
+    <path d="M0 -6.5L4.8 5.5L0 3L-4.8 5.5Z" fill="#f3cf7a"/>
+  </g>
+  <!-- Pantalon et gants -->
+  <path d="M69 340H189V391H69Z" fill="#1b2a41"/>
+  <path d="M129 352V391" stroke="#40536f" stroke-width="1.2"/>
+  <path d="M37 328H62C64 345 62 362 57 375C51 379 45 374 42 366C37 354 35 342 37 328Z" fill="#fff"/>
+  <path d="M196 328H221C223 342 221 354 216 366C213 374 207 379 201 375C196 362 194 345 196 328Z" fill="#fff"/>
+  <path d="M52 352L50 372M206 352L208 372" stroke="#c9d0d5" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Manches -->
+  <path d="M58 83C44 91 38 106 36 130L31 334H64L78 130Z" fill="#1b2a41"/>
+  <path d="M200 83C214 91 220 106 222 130L227 334H194L180 130Z" fill="#1b2a41"/>
+  <!-- Chemise et cravate -->
+  <path d="M102 65L129 78L156 65L166 90L131 152L94 90Z" fill="#fff"/>
+  <path d="M129 84L108 66C120 73 138 73 150 66Z" fill="#dfe4e7"/>
+  <path d="M102 65L129 84L116 99ZM156 65L129 84L142 99Z" fill="#fff" stroke="#c9d0d5"/>
+  <path d="M123 84H135L133 95L138 134L130 150L121 134L125 95Z" fill="#10151d"/>
+  <!-- Veste croisée -->
+  <path d="M101 66L58 83L64 130V350H194V130L200 83L157 66L133 146Z" fill="#1b2a41"/>
+  <path d="M64 128V334M194 128V334" stroke="#40536f" stroke-width="1.2"/>
+  <g fill="#1b2a41" stroke="#40536f" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M157 66L172 100L161 104L168 110L105 196L132 146Z"/>
+    <path d="M101 66L86 100L97 104L90 110L122 166L133 146Z"/>
+    <path d="M105 196V350M72 280H96V289H72ZM162 280H186V289H162Z"/>
+  </g>
+  <!-- Pattes d'épaule, galons, boutons -->
+  <g fill="#e8b13f">
+    <path d="M56 86L63 82L66 95L59 98ZM202 86L195 82L192 95L199 98Z"/>
+    <path d="M32 300H65V304.5H31.9ZM31.8 308H65V312.5H31.7ZM31.6 316H65V320.5H31.5ZM193 300H226L226.1 304.5H193ZM193 308H226.2L226.3 312.5H193ZM193 316H226.4L226.5 320.5H193Z"/>
+    <circle cx="115" cy="212" r="4.5"/><circle cx="148" cy="212" r="4.5"/>
+    <circle cx="115" cy="244" r="4.5"/><circle cx="148" cy="244" r="4.5"/>
+    <circle cx="115" cy="275" r="4.5"/><circle cx="148" cy="275" r="4.5"/>
+  </g>
+  <!-- Brevet parachutiste -->
+  <g transform="translate(77.3 142.6) scale(.207)">
+    <path d="M8 43L35 42L36 53H27L24 50H20L17 47L10 46ZM95 43L68 42L67 53H76L79 50H83L86 47L93 46Z" fill="#e8b13f"/>
+    <path d="M34 43C35 52 41 58 48 60M69 43C68 52 62 58 55 60" fill="none" stroke="#e8b13f" stroke-width="3"/>
+    <path d="M31 55C35 62 41 65 48 65M72 55C68 62 62 65 55 65" fill="none" stroke="#dfe4e7" stroke-width="5.5"/>
+    <path d="M34 41C34 30 42 24 51.5 24S69 30 69 41L53 62H50Z" fill="#f3cf7a"/>
+    <path d="M44 40L50 61M59 40L53 61" stroke="#a9741c" stroke-width="2.5"/>
+    <path d="M51.5 58L54.5 66L63 66.300L56.3 71.5L58.7 80L51.5 75L44.3 80L46.7 71.5L40 66.300L48.5 66Z" fill="#e8b13f" stroke="#1b2a41" stroke-width="1"/>
+  </g>
+  <!-- Insigne à la flèche dorée -->
+  <g transform="translate(88 172.5) scale(.55)">
+    <circle r="9.5" fill="#fff"/>
+    <path d="M-8.5 0A8.5 8.5 0 0 1 0 -8.5" fill="none" stroke="#2f4f9e" stroke-width="3"/>
+    <path d="M0 -8.5A8.5 8.5 0 0 1 8.5 0" fill="none" stroke="#c0282f" stroke-width="3"/>
+    <g fill="#d9a032"><ellipse rx="1.6" ry="0.8" transform="translate(4.2 7.2) rotate(-2)"/><ellipse rx="1.6" ry="0.8" transform="translate(5.1 8.9) rotate(-58)"/><ellipse rx="1.6" ry="0.8" transform="translate(6.7 5.0) rotate(-25)"/><ellipse rx="1.6" ry="0.8" transform="translate(8.2 6.1) rotate(-81)"/><ellipse rx="1.6" ry="0.8" transform="translate(8.1 1.9) rotate(-49)"/><ellipse rx="1.6" ry="0.8" transform="translate(10.0 2.4) rotate(-105)"/><ellipse rx="1.6" ry="0.8" transform="translate(8.2 -1.5) rotate(-72)"/><ellipse rx="1.6" ry="0.8" transform="translate(10.1 -1.8) rotate(-128)"/><ellipse rx="1.6" ry="0.8" transform="translate(-4.2 7.2) rotate(2)"/><ellipse rx="1.6" ry="0.8" transform="translate(-5.1 8.9) rotate(58)"/><ellipse rx="1.6" ry="0.8" transform="translate(-6.7 5.0) rotate(25)"/><ellipse rx="1.6" ry="0.8" transform="translate(-8.2 6.1) rotate(81)"/><ellipse rx="1.6" ry="0.8" transform="translate(-8.1 1.9) rotate(49)"/><ellipse rx="1.6" ry="0.8" transform="translate(-10.0 2.4) rotate(105)"/><ellipse rx="1.6" ry="0.8" transform="translate(-8.2 -1.5) rotate(72)"/><ellipse rx="1.6" ry="0.8" transform="translate(-10.1 -1.8) rotate(128)"/></g>
+    <path d="M0 -13L-9 10L0 5Z" fill="#f6d264"/><path d="M0 -13L9 10L0 5Z" fill="#c98f2a"/>
+  </g>
+  <!-- Médaille -->
+  <path d="M166 154H176V170H166Z" fill="#b3261e"/><path d="M169.5 154H172.5V170H169.5Z" fill="#2f4f86"/>
+  <circle cx="171" cy="175" r="4.5" fill="#e8b13f"/>
+  <!-- Épée -->
+  <path d="M184 332L195 330L193 391H185Z" fill="#10151d"/>
+  <path d="M185 344H194M185 349H194" stroke="#e8b13f" stroke-width="2"/>
+  <path d="M187 288C200 284 211 298 206 324" fill="none" stroke="#e8b13f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M182 284C186 281 191 283 191 288L195 326H185Z" fill="#c98f2a"/>
+  <path d="M185 294L192 292M185.5 301L193 299M186 308L193.5 306M186 315L194 313" stroke="#f3cf7a" stroke-width="1.5"/>
+  <path d="M169 325C173 321 178 323 183 324L206 321C210 322 210 328 206 329L184 333C178 334 172 331 169 325Z" fill="#e8b13f"/>
+</svg>
